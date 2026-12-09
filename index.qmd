@@ -13,6 +13,21 @@ execute:
   warning: false
   message: false
 ---
+---
+title: "Study Habits, Attendance, and Family Support in Portuguese Secondary School Grades"
+subtitle: "STAT 330 Portfolio Project"
+author: "Alyssa Bair, Danny Ornelas, Sarah Cerny"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
 
 **Group members:** Alyssa Bair, Danny Ornelas, Sarah Cerny
 
@@ -24,60 +39,192 @@ How are students' study habits, school attendance, and family educational suppor
 
 We use the Portuguese-language dataset from the UCI Machine Learning Repository, which has 649 students from two secondary schools in Portugal and 33 variables. The data came from school reports and student questionnaires. Each row is one student. Our response is the final grade (G3) on a 0 to 20 scale, and our main predictors are study time, absences, mother's and father's education, and past class failures. We left out the first and second period grades (G1 and G2) because they are so closely tied to G3 that they would hide the effects we actually care about. The data is public under a CC BY 4.0 license (Cortez & Silva, 2008).
 
+First we load the packages and read in the data.
+
 ```{r}
-# Load packages and read the data with a relative path or reproducible step.
-# Show only a compact check of dimensions and variables.
 library(tidyverse)
+library(gridExtra)
 library(glmnet)
 library(car)
-library(readr)
 
 student_dat <- read_delim("data/student-por.csv", delim = ";")
-
-head(student_dat)
+dim(student_dat)
 ```
 
 ## A First Look
 
-```{r, fig.align='center'}
-ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
-  geom_boxplot() +
-  labs(
-    title = "Final Grade by Weekly Study Time",
-    x = "Study time by hour in parts",
-    y = "Final grade"
-  ) +
-  theme_bw()
-
-```
-
-**In two to four sentences, explain the most important pattern. Do not make a causal claim unless the study design supports one.**
-> students who study more tend to have higher final grades the median grade increases from the lowest study time group to the 5-10 hour group then levels off for students who study over 10 hours there are also a few students with grades close to 0 in the two lowest study time groups since this is observational data it shows an association between study time and grades but doesn't prove that studying more causes higher grades
-
-## Baseline model
-
-**Name and justify one simple starting model.**
-> our baseline model is a multiple linear regression that predicts final grade G3 using study time and absences along with mother’s education and father’s education and past class failures we chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits attendance and family support we left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at
+Here we plot final grade against four of our main predictors: study time, past failures, mother's education, and absences. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
 ```{r}
-# Fit the baseline and display only the output needed below.
+#| label: fig-explore
+#| fig-cap: "Final grade by study time, past failures, mother's education, and absences."
+#| fig-align: center
+p_study <- ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
+  geom_boxplot() +
+  labs(x = "Study time group", y = "Final grade") +
+  theme_bw()
+
+p_fail <- ggplot(student_dat, aes(x = factor(failures), y = G3)) +
+  geom_boxplot() +
+  labs(x = "Past class failures", y = "Final grade") +
+  theme_bw()
+
+p_medu <- ggplot(student_dat, aes(x = factor(Medu), y = G3)) +
+  geom_boxplot() +
+  labs(x = "Mother's education level", y = "Final grade") +
+  theme_bw()
+
+p_abs <- ggplot(student_dat, aes(x = absences, y = G3)) +
+  geom_jitter(alpha = 0.4) +
+  geom_smooth(se = FALSE) +
+  labs(x = "Absences", y = "Final grade") +
+  theme_bw()
+
+grid.arrange(p_study, p_fail, p_medu, p_abs, nrow = 2)
+```
+
+<your response here>
+
+A few students have a final grade of exactly 0, so here is how many there are and what their other numbers look like.
+
+```{r}
+sum(student_dat$G3 == 0)
+
+student_dat |>
+  filter(G3 == 0) |>
+  select(G1, G2, G3, studytime, absences, failures) |>
+  head()
+```
+
+<your response here>
+
+## Baseline Model
+
+Our baseline is a multiple linear regression predicting G3 from study time, absences, mother's education, father's education, and past failures. We picked it because final grade is numeric and these predictors match what we want to look at: study habits, attendance, and family support.
+
+Next we fit the model and look at the coefficients, confidence intervals, and VIFs.
+
+```{r}
 base_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = student_dat)
 summary(base_mod)
+confint(base_mod)
+vif(base_mod)
 ```
+
+<your response here>
+
+To make the model more concrete, here is a predicted final grade with a 95% confidence interval for a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3.
+
+```{r}
+new_student <- data.frame(
+  studytime = 3,
+  absences = 2,
+  Medu = 3,
+  Fedu = 3,
+  failures = 0
+)
+
+predict(base_mod, newdata = new_student, interval = "confidence")
 ```
 
-**Interpret one important coefficient, contrast, or prediction in context. Include direction, magnitude, units or scale, and uncertainty. Then identify one specific limitation, unexplained pattern, or opportunity for improvement.**
+<your response here>
 
-> holding absences and parents' education and past failures constant each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale (95% CI: 0.44 to 0.98) the confidence interval doesn't include 0 so there seems to be a positive association but the increase is pretty small the model only explains about 22% of the variation in final grades (R² = 0.222) so there is still a lot it doesn't explain there are also a few students with final grades of 0 that don't fit the model very well and the biggest residual is about -13 points
+This chunk checks for influential students using the residuals vs. leverage plot and Cook's distance.
 
-## Where the analysis could go
+```{r}
+#| include: false
+plot(base_mod, which = 5)
 
-**Choose two different course-method families from the project instructions. For each, state what you might do and how it could help answer the question. These methods will form the core of the project and may change after feedback.**
+n_obs <- nobs(base_mod)
+p_slopes <- base_mod$rank - 1
+cook_cutoff <- 4 / (n_obs - p_slopes - 1)
+cook_vals <- cooks.distance(base_mod)
 
-1. Variable selection using best subsets AIC/BIC or LASSO the dataset has 30+ possible predictors like alcohol use and family relationships instead of picking predictors ourselves we could let these methods choose which ones are most useful and see if study habits and family support still stand out absences and father's education weren't clearly related to grades in our baseline model so this could help us figure out what to keep
+c(cutoff = cook_cutoff, flagged = sum(cook_vals > cook_cutoff))
 
-2. Cross-validation to compare models we could compare the full model and a smaller model and a LASSO model using held-out RMSE like we did in Homework 3 this would show which model predicts grades best for new students and if a simpler model works just as well
+student_dat[head(order(cook_vals, decreasing = TRUE), 5), ]
+```
 
-## AI disclosure and sources
+<your response here>
 
-**Disclose any AI used for debugging, proofreading, or other help with the proposal. This does not satisfy the required AI extension. Write “No AI used” if applicable. Cite the dataset and any other sources that materially informed the proposal.**
+## Variable Selection with LASSO
+
+The dataset has 30+ possible predictors, so we use LASSO with 10-fold cross-validation to see which ones are worth keeping. We drop G1 and G2 here for the same reason as before.
+
+```{r}
+#| label: fig-lasso
+#| fig-cap: "LASSO coefficient path for predicting final grade."
+#| fig-align: center
+dat_model <- student_dat |> select(-G1, -G2)
+
+x <- model.matrix(G3 ~ ., data = dat_model)[, -1]
+y <- dat_model$G3
+
+set.seed(330)
+lasso_cv <- cv.glmnet(x, y, alpha = 1, nfolds = 10)
+
+plot(glmnet(x, y, alpha = 1), xvar = "lambda", label = FALSE)
+```
+
+These are the coefficients LASSO kept at the best lambda.
+
+```{r}
+as.matrix(coef(lasso_cv, s = "lambda.min"))
+```
+
+<your response here>
+
+## Comparing Models with Cross-Validation
+
+Here we compare the baseline model, the full model, and the LASSO model using 10-fold cross-validation. For each fold we fit on the training students and calculate RMSE on the held-out students.
+
+```{r}
+#| label: tbl-cv
+set.seed(330)
+k <- 10
+folds <- sample(rep(1:k, length.out = nrow(dat_model)))
+
+rmse_full <- rmse_base <- rmse_lasso <- numeric(k)
+
+for (i in 1:k) {
+  train <- dat_model[folds != i, ]
+  test  <- dat_model[folds == i, ]
+
+  full_fit <- lm(G3 ~ ., data = train)
+  rmse_full[i] <- sqrt(mean((test$G3 - predict(full_fit, test))^2))
+
+  base_fit <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = train)
+  rmse_base[i] <- sqrt(mean((test$G3 - predict(base_fit, test))^2))
+
+  x_train <- model.matrix(G3 ~ ., data = train)[, -1]
+  x_test  <- model.matrix(G3 ~ ., data = test)[, -1]
+  lasso_fit <- cv.glmnet(x_train, train$G3, alpha = 1)
+  rmse_lasso[i] <- sqrt(mean((test$G3 - predict(lasso_fit, x_test, s = "lambda.min"))^2))
+}
+
+cv_table <- tibble(
+  Model = c("Baseline (5 predictors)", "Full model", "LASSO"),
+  `CV RMSE` = round(c(mean(rmse_base), mean(rmse_full), mean(rmse_lasso)), 2)
+)
+knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
+```
+
+<your response here>
+
+## AI-Supported Extension
+
+<your response here>
+
+```{r}
+# extension code goes here
+```
+
+<your response here>
+
+## Conclusions and Limitations
+
+<your response here>
+
+## References
+
+Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. *Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)*, 5-12. Data from the UCI Machine Learning Repository: <https://archive.ics.uci.edu/dataset/320/student+performance>
