@@ -6,7 +6,7 @@ format:
   html:
     theme: cosmo
     toc: true
-    code-fold: true
+    code-fold: false
     code-summary: "Show code"
     embed-resources: true
 execute:
@@ -26,7 +26,7 @@ Our intended audience would be teachers, school administrators, students, and pa
 
 This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.
 
-The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable is each student's final grade (G3), on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license (Cortez & Silva, 2008).
+The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable is each student's final grade G3 on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license Cortez & Silva, 2008.
 
 First we load the packages and read in the data. We also make school a factor since we use it later.
 
@@ -40,7 +40,7 @@ student_dat <- read_delim("data/student-por.csv", delim = ";") |>
 dim(student_dat)
 ```
 
-## A First Look
+## First Look
 
 Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
@@ -108,7 +108,7 @@ predict(base_mod, newdata = new_student, interval = "prediction")
 
 <your response here>
 
-## Advanced Method 1: Categorical Variables and Interactions
+## Categorical Variables and Interactions
 
 The baseline only uses numeric predictors, so here we add which school the student goes to (GP is the baseline). Then we check whether the effect of study time is different at the two schools by adding an interaction between study time and school.
 
@@ -143,7 +143,7 @@ ggplot(student_dat, aes(x = studytime, y = G3, color = school)) +
 
 <your response here>
 
-## Advanced Method 2: Cross-Validation
+## Cross-Validation
 
 We use cross-validation to compare models using held-out RMSE, like we did in Homework 3. This shows which model predicts grades best for new students and if a simpler model works just as well. Here we compare the baseline model with the interaction model using 10 folds.
 
