@@ -148,16 +148,7 @@ student_dat[head(order(cook_vals, decreasing = TRUE), 5), ]
 The dataset has 30+ possible predictors, so we use LASSO with 10-fold cross-validation to see which ones are worth keeping. We drop G1 and G2 here for the same reason as before.
 
 ```{r}
-
-dat_model <- student_dat |> select(-G1, -G2)
-
-x <- model.matrix(G3 ~ ., data = dat_model)[, -1]
-y <- dat_model$G3
-
-set.seed(330)
-lasso_cv <- cv.glmnet(x, y, alpha = 1, nfolds = 10)
-
-plot(glmnet(x, y, alpha = 1), xvar = "lambda", label = FALSE)
+#code for lasso 10 fold
 ```
 
 These are the coefficients LASSO kept at the best lambda.
@@ -173,33 +164,7 @@ as.matrix(coef(lasso_cv, s = "lambda.min"))
 Here we compare the baseline model, the full model, and the LASSO model using 10-fold cross-validation. For each fold we fit on the training students and calculate RMSE on the held-out students.
 
 ```{r}
-set.seed(330)
-k <- 10
-folds <- sample(rep(1:k, length.out = nrow(dat_model)))
-
-rmse_full <- rmse_base <- rmse_lasso <- numeric(k)
-
-for (i in 1:k) {
-  train <- dat_model[folds != i, ]
-  test  <- dat_model[folds == i, ]
-
-  full_fit <- lm(G3 ~ ., data = train)
-  rmse_full[i] <- sqrt(mean((test$G3 - predict(full_fit, test))^2))
-
-  base_fit <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = train)
-  rmse_base[i] <- sqrt(mean((test$G3 - predict(base_fit, test))^2))
-
-  x_train <- model.matrix(G3 ~ ., data = train)[, -1]
-  x_test  <- model.matrix(G3 ~ ., data = test)[, -1]
-  lasso_fit <- cv.glmnet(x_train, train$G3, alpha = 1)
-  rmse_lasso[i] <- sqrt(mean((test$G3 - predict(lasso_fit, x_test, s = "lambda.min"))^2))
-}
-
-cv_table <- tibble(
-  Model = c("Baseline (5 predictors)", "Full model", "LASSO"),
-  `CV RMSE` = round(c(mean(rmse_base), mean(rmse_full), mean(rmse_lasso)), 2)
-)
-knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
+# code to compare the models 
 ```
 
 <your response here>
