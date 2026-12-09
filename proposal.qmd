@@ -43,8 +43,11 @@ The dataset is publicly available through the UCI Machine Learning Repository un
 # Show only a compact check of dimensions and variables.
 library(tidyverse)
 library(ggplot2)
+library(gridExtra)
 
-student_dat <- read_delim("~/Downloads/student+performance/student/student-por.csv", delim = ";")
+student_dat <- read_delim("data/student-por.csv", delim = ";") |>
+  mutate(school = factor(school))
+
 head(student_dat)
 ```
 

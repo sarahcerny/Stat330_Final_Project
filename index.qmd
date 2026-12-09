@@ -37,7 +37,7 @@ library(gridExtra)
 student_dat <- read_delim("data/student-por.csv", delim = ";") |>
   mutate(school = factor(school))
 
-dim(student_dat)
+head(student_dat)
 ```
 
 ## First Look
