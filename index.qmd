@@ -56,9 +56,6 @@ dim(student_dat)
 Here we plot final grade against four of our main predictors: study time, past failures, mother's education, and absences. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
 ```{r}
-#| label: fig-explore
-#| fig-cap: "Final grade by study time, past failures, mother's education, and absences."
-#| fig-align: center
 p_study <- ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
   geom_boxplot() +
   labs(x = "Study time group", y = "Final grade") +
@@ -132,7 +129,6 @@ predict(base_mod, newdata = new_student, interval = "confidence")
 This chunk checks for influential students using the residuals vs. leverage plot and Cook's distance.
 
 ```{r}
-#| include: false
 plot(base_mod, which = 5)
 
 n_obs <- nobs(base_mod)
@@ -152,9 +148,7 @@ student_dat[head(order(cook_vals, decreasing = TRUE), 5), ]
 The dataset has 30+ possible predictors, so we use LASSO with 10-fold cross-validation to see which ones are worth keeping. We drop G1 and G2 here for the same reason as before.
 
 ```{r}
-#| label: fig-lasso
-#| fig-cap: "LASSO coefficient path for predicting final grade."
-#| fig-align: center
+
 dat_model <- student_dat |> select(-G1, -G2)
 
 x <- model.matrix(G3 ~ ., data = dat_model)[, -1]
@@ -179,7 +173,6 @@ as.matrix(coef(lasso_cv, s = "lambda.min"))
 Here we compare the baseline model, the full model, and the LASSO model using 10-fold cross-validation. For each fold we fit on the training students and calculate RMSE on the held-out students.
 
 ```{r}
-#| label: tbl-cv
 set.seed(330)
 k <- 10
 folds <- sample(rep(1:k, length.out = nrow(dat_model)))
@@ -207,16 +200,6 @@ cv_table <- tibble(
   `CV RMSE` = round(c(mean(rmse_base), mean(rmse_full), mean(rmse_lasso)), 2)
 )
 knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
-```
-
-<your response here>
-
-## AI-Supported Extension
-
-<your response here>
-
-```{r}
-# extension code goes here
 ```
 
 <your response here>
