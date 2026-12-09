@@ -18,7 +18,7 @@ execute:
 
 ## Introduction
 
-How are students' study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
+How are students study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
 
 Our intended audience would be teachers, school administrators, students, and parents of these students. Understanding the factors associated with students' grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.
 
@@ -45,9 +45,6 @@ dim(student_dat)
 Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
 ```{r}
-#| label: fig-explore
-#| fig-cap: "Final grade by study time, past failures, mother's education, and absences."
-#| fig-align: center
 p_study <- ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
   geom_boxplot() +
   labs(x = "Study time group", y = "Final grade") +
@@ -74,8 +71,6 @@ grid.arrange(p_study, p_fail, p_medu, p_abs, nrow = 2)
 
 Students who study more tend to have higher final grades. The median grade increases from the lowest study time group to the 5-10 hour group, then levels off for students who study over 10 hours. There are also a few students with grades close to 0 in the two lowest study time groups. Since this is observational data, it shows an association between study time and grades but doesn't prove that studying more causes higher grades.
 
-<your response here>
-
 A few students have a final grade of exactly 0, so here is how many there are.
 
 ```{r}
@@ -87,7 +82,7 @@ student_dat |>
   head()
 ```
 
-<your response here>
+<write more here>
 
 ## Baseline Model
 
@@ -101,7 +96,7 @@ confint(base_mod)
 
 Holding absences, parents' education, and past failures constant, each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale (95% CI: 0.44 to 0.98). The confidence interval doesn't include 0, so there seems to be a positive association, but the increase is pretty small. The model only explains about 22% of the variation in final grades (R² = 0.222), so there is still a lot it doesn't explain. There are also a few students with final grades of 0 that don't fit the model very well, and the biggest residual is about -13 points.
 
-<your response here>
+<write more here>
 
 Here is a predicted final grade with a 95% prediction interval for a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3.
 
@@ -139,9 +134,6 @@ anova(add_mod, inter_mod)
 Here we plot the fitted lines for each school.
 
 ```{r}
-#| label: fig-inter
-#| fig-cap: "Fitted final grade by study time for each school (interaction model)."
-#| fig-align: center
 ggplot(student_dat, aes(x = studytime, y = G3, color = school)) +
   geom_jitter(alpha = 0.4, width = 0.15) +
   geom_line(aes(y = predict(inter_mod)), linewidth = 1.2) +
@@ -156,7 +148,6 @@ ggplot(student_dat, aes(x = studytime, y = G3, color = school)) +
 We use cross-validation to compare models using held-out RMSE, like we did in Homework 3. This shows which model predicts grades best for new students and if a simpler model works just as well. Here we compare the baseline model with the interaction model using 10 folds.
 
 ```{r}
-#| label: tbl-cv
 set.seed(330)
 folds <- sample(rep(1:10, length.out = nrow(student_dat)))
 
@@ -179,16 +170,6 @@ cv_table <- tibble(
   `CV RMSE` = round(c(mean(rmse_base), mean(rmse_inter)), 2)
 )
 knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
-```
-
-<your response here>
-
-## AI-Supported Extension
-
-<your response here>
-
-```{r}
-# extension code goes here
 ```
 
 <your response here>
