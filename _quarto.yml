@@ -1,0 +1,18 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "STAT 330 Final Project"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: ai-use.qmd
+        text: AI Use
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
