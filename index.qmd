@@ -30,9 +30,12 @@ We use the Portuguese-language dataset from the UCI Machine Learning Repository,
 library(tidyverse)
 library(glmnet)
 library(car)
+library(readr)
 
-student_dat <- read_delim("~/Downloads/student+performance/student/student-por.csv", delim = ";")
+student_dat <- readr::read_delim("data/student-por.csv", delim = ";")
+
 head(student_dat)
+student_dat
 ```
 
 ## A First Look
@@ -114,12 +117,6 @@ cv_table <- tibble(
   `CV RMSE` = round(c(mean(rmse_base), mean(rmse_full), mean(rmse_lasso)), 2)
 )
 knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
-```
-
-## AI-Supported Extension
-
-```{r}
-# extension code goes here
 ```
 
 ## Conclusions and Limitations
