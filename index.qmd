@@ -14,9 +14,6 @@ execute:
   message: false
 ---
 
-::: {.callout-tip}
-:::
-
 **Group members: Alyssa Bair, Danny Ornelas, Sarah Cerny
 
 ## Question and audience
