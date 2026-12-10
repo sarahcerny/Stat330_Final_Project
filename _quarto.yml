@@ -10,6 +10,9 @@ website:
         text: Home
       - href: ai-use.qmd
         text: AI Use
+      - href: proposal.qmd
+        text: Proposal
+
 
 format:
   html:
