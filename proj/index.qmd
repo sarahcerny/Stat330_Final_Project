@@ -1,7 +1,7 @@
 ---
 title: "Does Study Time Matter? Final Grades in Portuguese Secondary Schools"
 subtitle: "STAT 330 Portfolio Project"
-author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny"
+author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny:)"
 date: today
 date-format: "MMMM D, YYYY"
 ---
