@@ -18,17 +18,23 @@ execute:
 
 ## Introduction
 
-How are students study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
+How are students' study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
 
-Our intended audience would be teachers, school administrators, students, and parents of these students. Understanding the factors associated with students' grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.
+Our intended audience would be teachers, school administrators, students, and parents of these students. 
+
+Understanding the factors associated with students' grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.
 
 ## Data
 
-This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We use the Portuguese language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.
+https://archive.ics.uci.edu/dataset/320/student+performance
 
-The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable is each student's final grade G3 on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade.
+This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We plan to use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires. 
 
-First we load the packages and read in the data. We also make school a factor since we use it later.
+The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable will be each student's final grade, on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. 
+
+This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. We can use regression analysis to examine the relationships between these predictors and final grades, and determine whih are most useful when predicting a student's grade. 
+
+The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license. This means we can download, use, and share the data as long as we give proper credit to the source! 
 
 ```{r}
 library(tidyverse)
@@ -40,7 +46,7 @@ student_dat <- read_delim("data/student-por.csv", delim = ";") |>
 head(student_dat)
 ```
 
-## First Look
+## One useful first look
 
 Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
