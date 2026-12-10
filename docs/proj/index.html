@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Alyssa Bair, Daniel Ornelas, Sarah Cerny">
+<meta name="dcterms.date" content="2026-12-10">
+
+<title>Does Study Time Matter? Final Grades in Portuguese Secondary Schools – STAT 330 Final Project</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">STAT 330 Final Project</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ai-use.html"> 
+<span class="menu-text">AI Use</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proposal.html"> 
+<span class="menu-text">Proposal</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#question-and-audience" id="toc-question-and-audience" class="nav-link active" data-scroll-target="#question-and-audience">Question and audience</a></li>
+  <li><a href="#a-first-look" id="toc-a-first-look" class="nav-link" data-scroll-target="#a-first-look">A first look</a></li>
+  <li><a href="#baseline-model" id="toc-baseline-model" class="nav-link" data-scroll-target="#baseline-model">Baseline model</a></li>
+  <li><a href="#selection-and-cross-validation" id="toc-selection-and-cross-validation" class="nav-link" data-scroll-target="#selection-and-cross-validation">Selection and cross-validation</a></li>
+  <li><a href="#ai-supported-extension-how-stable-is-the-selection" id="toc-ai-supported-extension-how-stable-is-the-selection" class="nav-link" data-scroll-target="#ai-supported-extension-how-stable-is-the-selection">AI-supported extension: how stable is the selection?</a></li>
+  <li><a href="#identifying-students-who-may-need-support" id="toc-identifying-students-who-may-need-support" class="nav-link" data-scroll-target="#identifying-students-who-may-need-support">Identifying students who may need support</a></li>
+  <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and limitations</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Does Study Time Matter? Final Grades in Portuguese Secondary Schools</h1>
+<p class="subtitle lead">STAT 330 Portfolio Project</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alyssa Bair, Daniel Ornelas, Sarah Cerny </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 10, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmnet)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: Matrix
+
+Attaching package: 'Matrix'
+
+The following objects are masked from 'package:tidyr':
+
+    expand, pack, unpack
+
+Loaded glmnet 5.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: carData
+
+Attaching package: 'car'
+
+The following object is masked from 'package:dplyr':
+
+    recode
+
+The following object is masked from 'package:purrr':
+
+    some</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pROC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Type 'citation("pROC")' for a citation.
+
+Attaching package: 'pROC'
+
+The following objects are masked from 'package:stats':
+
+    cov, smooth, var</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproducible data step: reads data/student-por.csv (see scripts/get_data.R)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>source_ok <span class="ot">&lt;-</span> <span class="fu">file.exists</span>(<span class="st">"data/student-por.csv"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span>source_ok) <span class="fu">source</span>(<span class="st">"scripts/get_data.R"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>por <span class="ot">&lt;-</span> <span class="fu">read_delim</span>(<span class="st">"data/student-por.csv"</span>, <span class="at">delim =</span> <span class="st">";"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(por)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>okabe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">blue =</span> <span class="st">"#0072B2"</span>, <span class="at">orange =</span> <span class="st">"#D55E00"</span>, <span class="at">grey =</span> <span class="st">"#6c757d"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>f2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>f1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="question-and-audience" class="level2">
+<h2 class="anchored" data-anchor-id="question-and-audience">Question and audience</h2>
+<p>Teachers, parents, and students want to know which habits and circumstances go along with doing well in school, and who may need support early. Using Portuguese-language course data for 649 students at two secondary schools (Cortez &amp; Silva, 2008), we ask: <strong>how are study habits, school attendance, and family educational background associated with the final grade (G3, 0 to 20)?</strong> We deliberately leave out the first- and second-period grades, G1 and G2, because they nearly duplicate G3 and would absorb the behaviors and family circumstances schools can act on. This is an observational survey with self-reported study time and alcohol use, so every result is an association, not a causal effect.</p>
+</section>
+<section id="a-first-look" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-look">A first look</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>band_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"&lt; 2 h"</span>, <span class="st">"2-5 h"</span>, <span class="st">"5-10 h"</span>, <span class="st">"&gt; 10 h"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>por <span class="ot">&lt;-</span> por <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">study_band =</span> <span class="fu">factor</span>(studytime, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> band_labels))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(por, <span class="fu">aes</span>(study_band, G3)) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> okabe[<span class="st">"blue"</span>], <span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">height =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">color =</span> <span class="st">"grey30"</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">shape =</span> <span class="dv">18</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> okabe[<span class="st">"orange"</span>]) <span class="sc">+</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weekly study time"</span>, <span class="at">y =</span> <span class="st">"Final grade (G3, 0-20 scale)"</span>) <span class="sc">+</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>by_band <span class="ot">&lt;-</span> por <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(study_band) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">median =</span> <span class="fu">median</span>(G3), <span class="at">mean =</span> <span class="fu">mean</span>(G3), <span class="at">zeros =</span> <span class="fu">sum</span>(G3 <span class="sc">==</span> <span class="dv">0</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>n_zero <span class="ot">&lt;-</span> <span class="fu">sum</span>(por<span class="sc">$</span>G3 <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-study" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of final grade (0 to 20) for four weekly study-time bands. Medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-study-1.png" class="img-fluid figure-img" alt="Boxplots of final grade (0 to 20) for four weekly study-time bands. Medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Final grade by weekly study time. Boxes show quartiles, points are individual students (jittered), and orange diamonds are group means.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Grades rise with weekly study time (<a href="#fig-study" class="quarto-xref">Figure&nbsp;1</a>). The median is 11 for students studying under 2 hours and 13 for those studying 5 to 10 hours, and the pattern levels off above 10 hours, a band with only 35 students. The data include 15 students with a grade of 0, all in the two lowest study bands, and they do not say why. Because students who study more may also be more motivated, the pattern cannot show that studying raises grades.</p>
+</section>
+<section id="baseline-model" class="level2">
+<h2 class="anchored" data-anchor-id="baseline-model">Baseline model</h2>
+<p>Our baseline is multiple linear regression of G3 on study time (the 1 to 4 band score), absences, mother’s and father’s education, and past class failures, matching the study habits, attendance, and family background in our question.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>base <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> por)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>base_ci <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">est =</span> <span class="fu">coef</span>(base), <span class="fu">confint</span>(base))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>base_sum <span class="ot">&lt;-</span> <span class="fu">summary</span>(base)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Sensitivity: drop the students with G3 = 0</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>base_nz <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> <span class="fu">filter</span>(por, G3 <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Influence and collinearity checks</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>cook_max <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">cooks.distance</span>(base))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>vif_max <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">vif</span>(base))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Holding the other predictors fixed, each one-band increase in study time is associated with a final grade 0.71 points higher (95% CI 0.44 to 0.98). Each past failure is associated with a grade 1.80 points lower (95% CI 1.41 to 2.18), so one failure outweighs more than two bands of study time. Mother’s education has a smaller positive association (0.34 per level), while absences and father’s education show no clear association here. The model explains 22% of the variation in grades, and residuals skew left because of the zero-grade students. Dropping them lowers the study-time coefficient to 0.55, still positive but weaker. Cook’s distance (maximum 0.04) and variance inflation factors (maximum 1.74) raise no concerns.</p>
+</section>
+<section id="selection-and-cross-validation" class="level2">
+<h2 class="anchored" data-anchor-id="selection-and-cross-validation">Selection and cross-validation</h2>
+<p>The dataset has 30 candidate predictors besides G1 and G2. We used LASSO regression with cross-validated tuning and asked whether extra predictors help on students the model has not seen. We compared five models with ten repeats of 10-fold cross-validation, scoring held-out root mean squared error (RMSE).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pred <span class="ot">&lt;-</span> por <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>G1, <span class="sc">-</span>G2, <span class="sc">-</span>G3, <span class="sc">-</span>study_band)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> ., <span class="at">data =</span> pred)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> por<span class="sc">$</span>G3</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>Xd <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(X)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="dv">10</span>; K <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>cv_res <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span>R, <span class="cf">function</span>(r) {</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>K, <span class="at">length.out =</span> n))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span>K, <span class="cf">function</span>(k) {</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    tr <span class="ot">&lt;-</span> fold <span class="sc">!=</span> k; te <span class="ot">&lt;-</span> <span class="sc">!</span>tr</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    m_base <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> por[tr, ])</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    m_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> ., <span class="at">data =</span> <span class="fu">cbind</span>(<span class="at">y =</span> y, Xd)[tr, ])</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    cvf <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X[tr, ], y[tr], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    rm <span class="ot">&lt;-</span> <span class="cf">function</span>(p) <span class="fu">sqrt</span>(<span class="fu">mean</span>((y[te] <span class="sc">-</span> p)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tibble</span>(<span class="at">rep =</span> r, <span class="at">fold =</span> k,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">Baseline (5 predictors)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">rm</span>(<span class="fu">predict</span>(m_base, por[te, ])),</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">Full OLS (all predictors)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">rm</span>(<span class="fu">predict</span>(m_full, Xd[te, ])),</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">LASSO, lambda.1se</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">rm</span>(<span class="fu">as.vector</span>(<span class="fu">predict</span>(cvf, X[te, ], <span class="at">s =</span> <span class="st">"lambda.1se"</span>))),</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">LASSO, lambda.min</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">rm</span>(<span class="fu">as.vector</span>(<span class="fu">predict</span>(cvf, X[te, ], <span class="at">s =</span> <span class="st">"lambda.min"</span>))),</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>           <span class="st">`</span><span class="at">Mean only</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">rm</span>(<span class="fu">mean</span>(y[tr])))</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>cv_long <span class="ot">&lt;-</span> cv_res <span class="sc">|&gt;</span> <span class="fu">pivot_longer</span>(<span class="sc">-</span><span class="fu">c</span>(rep, fold), <span class="at">names_to =</span> <span class="st">"model"</span>, <span class="at">values_to =</span> <span class="st">"rmse"</span>)</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>base_rmse <span class="ot">&lt;-</span> cv_res<span class="sc">$</span><span class="st">`</span><span class="at">Baseline (5 predictors)</span><span class="st">`</span></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>cv_tab <span class="ot">&lt;-</span> cv_long <span class="sc">|&gt;</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(model) <span class="sc">|&gt;</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(rmse),</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Change vs. baseline</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(rmse <span class="sc">-</span> base_rmse),</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(rmse <span class="sc">&lt;</span> base_rmse),</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">match</span>(model, <span class="fu">c</span>(<span class="st">"Mean only"</span>, <span class="st">"Baseline (5 predictors)"</span>, <span class="st">"LASSO, lambda.1se"</span>,</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>                         <span class="st">"LASSO, lambda.min"</span>, <span class="st">"Full OLS (all predictors)"</span>)))</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>rm_get <span class="ot">&lt;-</span> <span class="cf">function</span>(m) cv_tab<span class="sc">$</span><span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span>[cv_tab<span class="sc">$</span>model <span class="sc">==</span> m]</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>fb_get <span class="ot">&lt;-</span> <span class="cf">function</span>(m) <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> cv_tab<span class="sc">$</span><span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span>[cv_tab<span class="sc">$</span>model <span class="sc">==</span> m])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>cv_tab <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Model =</span> model) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(Model <span class="sc">==</span> <span class="st">"Baseline (5 predictors)"</span>, <span class="st">"-"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                                            <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span>), <span class="st">"%"</span>)),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">Change vs. baseline</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="st">`</span><span class="at">Change vs. baseline</span><span class="st">`</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="dv">0</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>         <span class="fu">across</span>(<span class="fu">c</span>(<span class="st">`</span><span class="at">Mean RMSE</span><span class="st">`</span>, <span class="st">`</span><span class="at">Change vs. baseline</span><span class="st">`</span>), f2)) <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrrr"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>lasso_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(lasso_cv, <span class="at">s =</span> <span class="st">"lambda.1se"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>lasso_kept <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">rownames</span>(lasso_coef)[<span class="fu">as.vector</span>(lasso_coef) <span class="sc">!=</span> <span class="dv">0</span>], <span class="st">"(Intercept)"</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>lasso_min_kept <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">as.vector</span>(<span class="fu">coef</span>(lasso_cv, <span class="at">s =</span> <span class="st">"lambda.min"</span>)) <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">-</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Held-out RMSE (final-grade points) from 10 repeats of 10-fold cross-validation (100 folds). Lower is better; the last column is the share of folds in which the model beat the baseline.
+</figcaption>
+<div aria-describedby="tbl-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 12%">
+<col style="width: 25%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Mean RMSE</th>
+<th style="text-align: right;">Change vs.&nbsp;baseline</th>
+<th style="text-align: right;">Folds beating baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean only</td>
+<td style="text-align: right;">3.21</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Baseline (5 predictors)</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LASSO, lambda.1se</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">52%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LASSO, lambda.min</td>
+<td style="text-align: right;">2.74</td>
+<td style="text-align: right;">-0.11</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Full OLS (all predictors)</td>
+<td style="text-align: right;">2.74</td>
+<td style="text-align: right;">-0.11</td>
+<td style="text-align: right;">80%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Extra predictors help only a little (<a href="#tbl-cv" class="quarto-xref">Table&nbsp;1</a>). The mean-only model has an RMSE of 3.21 points, the baseline reaches 2.85, and both the full model and the less-penalized LASSO reach 2.74. That gain of about 0.11 points is small but consistent, since the full model beat the baseline in 80% of folds. The sparser LASSO (<code>lambda.1se</code>) keeps only 6 predictors and matches the baseline. With typical error near 2.7 points, these models describe patterns better than they predict individual grades.</p>
+</section>
+<section id="ai-supported-extension-how-stable-is-the-selection" class="level2">
+<h2 class="anchored" data-anchor-id="ai-supported-extension-how-stable-is-the-selection">AI-supported extension: how stable is the selection?</h2>
+<p>LASSO’s chosen set depends on the sample and on random folds, so one fit cannot tell us which predictors to trust. With help from Claude (an AI assistant; see the <a href="../proj/ai-use.html">AI Use</a> page), we added a bootstrap stability check that goes beyond course content. We resampled the 649 students with replacement 500 times, re-ran the cross-validated LASSO each time, and recorded how often each predictor was kept, treating those kept in at least 70% of resamples as stable. This simplifies the stability selection of Meinshausen and Bühlmann (2010).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>sel <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, B, <span class="fu">ncol</span>(X), <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="fu">colnames</span>(X)))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (b <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>B) {</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> <span class="fu">sample</span>(n, n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  fit_b <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X[i, ], y[i], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  sel[b, ] <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">coef</span>(fit_b, <span class="at">s =</span> <span class="st">"lambda.1se"</span>))[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>freq <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(sel)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>stable <span class="ot">&lt;-</span> <span class="fu">names</span>(freq)[freq <span class="sc">&gt;=</span> <span class="fl">0.70</span>]</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Save R results so scripts/verify_python.py can cross-check them independently</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(<span class="fu">tibble</span>(<span class="at">predictor =</span> <span class="fu">names</span>(freq), <span class="at">freq =</span> freq), <span class="st">"results/bootstrap_freq_R.csv"</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(<span class="fu">tibble</span>(<span class="at">term =</span> <span class="fu">rownames</span>(base_ci), <span class="fu">as_tibble</span>(base_ci)), <span class="st">"results/baseline_ols_R.csv"</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>pretty <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">schoolMS =</span> <span class="st">"school (MS vs. GP)"</span>, <span class="at">studytime =</span> <span class="st">"study time"</span>, <span class="at">failures =</span> <span class="st">"past failures"</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">higheryes =</span> <span class="st">"wants higher education"</span>, <span class="at">Dalc =</span> <span class="st">"weekday alcohol use"</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>            <span class="at">Medu =</span> <span class="st">"mother's education"</span>, <span class="at">Fedu =</span> <span class="st">"father's education"</span>, <span class="at">absences =</span> <span class="st">"absences"</span>,</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>            <span class="at">schoolsupyes =</span> <span class="st">"school support"</span>, <span class="at">famsupyes =</span> <span class="st">"family support"</span>,</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>            <span class="at">Walc =</span> <span class="st">"weekend alcohol use"</span>, <span class="at">health =</span> <span class="st">"health"</span>, <span class="at">sexM =</span> <span class="st">"sex (male)"</span>,</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">reasonreputation =</span> <span class="st">"school chosen for reputation"</span>, <span class="at">addressU =</span> <span class="st">"urban address"</span>,</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">reasonother =</span> <span class="st">"school chosen: other reason"</span>, <span class="at">Fjobteacher =</span> <span class="st">"father is a teacher"</span>,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">internetyes =</span> <span class="st">"home internet"</span>)</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>pn <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unname</span>(<span class="fu">ifelse</span>(x <span class="sc">%in%</span> <span class="fu">names</span>(pretty), pretty[x], x))</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>pct <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> freq[x])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>freq_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">predictor =</span> <span class="fu">names</span>(freq), <span class="at">freq =</span> freq) <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(freq, <span class="at">n =</span> <span class="dv">10</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">if_else</span>(freq <span class="sc">&gt;=</span> <span class="fl">0.70</span>, <span class="st">"Stable (&gt;= 70%)"</span>, <span class="st">"Not stable"</span>),</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">predictor =</span> <span class="fu">fct_reorder</span>(<span class="fu">pn</span>(predictor), freq))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(freq_df, <span class="fu">aes</span>(freq, predictor, <span class="at">fill =</span> group)) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.70</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Stable (&gt;= 70%)"</span> <span class="ot">=</span> <span class="fu">unname</span>(okabe[<span class="st">"blue"</span>]),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"Not stable"</span> <span class="ot">=</span> <span class="fu">unname</span>(okabe[<span class="st">"grey"</span>]))) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Share of bootstrap resamples keeping the predictor"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-stability" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of selection frequency for ten predictors. Wanting higher education, past failures, school, and study time are kept in nearly every resample; weekday alcohol use is kept in about three quarters, and mother's education in about two thirds. The remaining predictors are kept in 60% of resamples or fewer.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-stability-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of selection frequency for ten predictors. Wanting higher education, past failures, school, and study time are kept in nearly every resample; weekday alcohol use is kept in about three quarters, and mother's education in about two thirds. The remaining predictors are kept in 60% of resamples or fewer." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Share of 500 bootstrap resamples in which each predictor was kept by cross-validated LASSO (lambda.1se). The dashed line marks the 70% stability threshold; the ten most frequently kept predictors are shown.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Five predictors were stable (<a href="#fig-stability" class="quarto-xref">Figure&nbsp;2</a>): school (MS vs.&nbsp;GP), study time, past failures, wants higher education, weekday alcohol use. The first four were kept in at least 97% of resamples, so study time is a durable predictor, not a quirk of one sample. Family educational background was less consistent: mother’s and father’s education were kept in 67% and 47% of resamples, and family and school support in 3% and 57%. Absences were kept in only 17%. Independent checks of the bootstrap are on the AI Use page.</p>
+</section>
+<section id="identifying-students-who-may-need-support" class="level2">
+<h2 class="anchored" data-anchor-id="identifying-students-who-may-need-support">Identifying students who may need support</h2>
+<p>Our second advanced element is logistic regression, which speaks directly to identifying students who need help. We defined “at risk” as a final grade below 10, the usual passing mark, which applies to 15.4% of students. The predictors were the stable ones from the bootstrap plus absences and mother’s education, which are central to our question.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>por <span class="ot">&lt;-</span> por <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">atrisk =</span> <span class="fu">as.integer</span>(G3 <span class="sc">&lt;</span> <span class="dv">10</span>))</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>logit <span class="ot">&lt;-</span> <span class="fu">glm</span>(atrisk <span class="sc">~</span> studytime <span class="sc">+</span> failures <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> higher <span class="sc">+</span> school <span class="sc">+</span> Dalc,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">data =</span> por, <span class="at">family =</span> binomial)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (stable set from the bootstrap + absences and mother's education)</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>or_tab <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">est =</span> <span class="fu">coef</span>(logit), <span class="fu">confint</span>(logit)) <span class="sc">|&gt;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">OR =</span> <span class="fu">exp</span>(est), <span class="at">lo =</span> <span class="fu">exp</span>(<span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>), <span class="at">hi =</span> <span class="fu">exp</span>(<span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>), <span class="at">pct =</span> <span class="dv">100</span> <span class="sc">*</span> (OR <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>lr_stat <span class="ot">&lt;-</span> logit<span class="sc">$</span>null.deviance <span class="sc">-</span> logit<span class="sc">$</span>deviance</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>lr_p <span class="ot">&lt;-</span> <span class="fu">pchisq</span>(lr_stat, <span class="at">df =</span> logit<span class="sc">$</span>df.null <span class="sc">-</span> logit<span class="sc">$</span>df.residual, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>mcfadden <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> logit<span class="sc">$</span>deviance <span class="sc">/</span> logit<span class="sc">$</span>null.deviance</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>auc_app <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">auc</span>(<span class="fu">roc</span>(por<span class="sc">$</span>atrisk, <span class="fu">fitted</span>(logit), <span class="at">quiet =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>auc_cv <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="cf">function</span>(r) {</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  fold <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> n))</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    m <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="fu">formula</span>(logit), <span class="at">data =</span> por[fold <span class="sc">!=</span> k, ], <span class="at">family =</span> binomial)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    p[fold <span class="sc">==</span> k] <span class="ot">&lt;-</span> <span class="fu">predict</span>(m, por[fold <span class="sc">==</span> k, ], <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>(<span class="fu">auc</span>(<span class="fu">roc</span>(por<span class="sc">$</span>atrisk, p, <span class="at">quiet =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>vif_logit <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">vif</span>(logit))</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(or_tab <span class="sc">|&gt;</span> <span class="fu">select</span>(term, est, OR, lo, hi), <span class="st">"results/logit_R.csv"</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>or_get <span class="ot">&lt;-</span> <span class="cf">function</span>(t) or_tab[or_tab<span class="sc">$</span>term <span class="sc">==</span> t, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">studytime =</span> <span class="st">"Study time (per band)"</span>, <span class="at">failures =</span> <span class="st">"Past failures (per failure)"</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">absences =</span> <span class="st">"Absences (per absence)"</span>, <span class="at">Medu =</span> <span class="st">"Mother's education (per level)"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">higheryes =</span> <span class="st">"Wants higher education (yes vs. no)"</span>, <span class="at">schoolMS =</span> <span class="st">"School MS (vs. GP)"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">Dalc =</span> <span class="st">"Weekday alcohol use (per level)"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>or_tab <span class="sc">|&gt;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">Predictor =</span> labels[term], <span class="st">`</span><span class="at">Odds ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">f2</span>(OR),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">95% CI</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">f2</span>(lo), <span class="st">" to "</span>, <span class="fu">f2</span>(hi))) <span class="sc">|&gt;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">align =</span> <span class="st">"lrr"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-logit" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Odds ratios for being at risk (final grade below 10), with 95% profile-likelihood confidence intervals.
+</figcaption>
+<div aria-describedby="tbl-logit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: right;">Odds ratio</th>
+<th style="text-align: right;">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Study time (per band)</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.52 to 1.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Past failures (per failure)</td>
+<td style="text-align: right;">2.77</td>
+<td style="text-align: right;">1.97 to 3.97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Absences (per absence)</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">1.00 to 1.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mother’s education (per level)</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0.80 to 1.28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wants higher education (yes vs.&nbsp;no)</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">0.17 to 0.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">School MS (vs.&nbsp;GP)</td>
+<td style="text-align: right;">5.96</td>
+<td style="text-align: right;">3.45 to 10.64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weekday alcohol use (per level)</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">0.89 to 1.45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Holding the other predictors fixed (<a href="#tbl-logit" class="quarto-xref">Table&nbsp;2</a>), each past failure multiplies the odds of being at risk by 2.77, students at school MS have odds about 6 times those at school GP, and students planning higher education have odds about 68% lower. Each absence raises the odds by about 6% (95% CI 1.00 to 1.11), a small association the linear baseline did not show. Study time points the same direction, with 26% lower odds per band, but its interval includes 1 (OR 0.74, 95% CI 0.52 to 1.03), so the evidence is weaker for at-risk status than for grade. The model improves significantly on the null model (likelihood ratio test p &lt; 0.001; McFadden pseudo-R² 0.26), and its cross-validated area under the ROC curve is 0.83 (0.85 on training data). That can prompt a supportive conversation, not label a student.</p>
+</section>
+<section id="conclusions-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and limitations</h2>
+<p>Students who report more weekly study time tend to earn higher final grades, even after accounting for past failures, parental education, and other characteristics, and this association is stable across bootstrap resamples. The link to at-risk status is weaker and less certain. Past failures are the strongest signal. The associations are modest: our baseline explains about 22% of grade variation, and held-out predictions miss by nearly three points. Study time is recorded in four coarse bands, the sample covers two schools, the zero-grade students are unexplained, and unmeasured motivation could drive both studying and grades. Schools could use these patterns to start supportive conversations, but not to predict or judge individual students.</p>
+</section>
+<section id="sources" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources">Sources</h2>
+<div class="sources">
+<p>Cortez, P. (2008). <em>Student Performance</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5TG7T" class="uri">https://doi.org/10.24432/C5TG7T</a> (CC BY 4.0)</p>
+<p>Cortez, P., &amp; Silva, A. (2008). Using data mining to predict secondary school student performance. In <em>Proceedings of the 5th Future Business Technology Conference (FUBUTEC 2008)</em>. EUROSIS.</p>
+<p>Meinshausen, N., &amp; Bühlmann, P. (2010). Stability selection. <em>Journal of the Royal Statistical Society: Series B, 72</em>(4), 417-473.</p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

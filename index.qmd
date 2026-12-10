@@ -8,7 +8,7 @@ format:
     toc: true
     code-fold: false
     code-summary: "Show code"
-    embed-resources: true
+    embed-resources: false
 execute:
   warning: false
   message: false
@@ -46,7 +46,7 @@ student_dat <- read_delim("data/student-por.csv", delim = ";") |>
 head(student_dat)
 ```
 
-## One useful first look
+## One Useful First look
 
 Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.
 
