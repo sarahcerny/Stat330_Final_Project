@@ -8,7 +8,7 @@ format:
     toc: true
     code-fold: false
     code-summary: "Show code"
-    embed-resources: true
+    embed-resources: false
 execute:
   warning: false
   message: false
