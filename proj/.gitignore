@@ -1,0 +1,9 @@
+.quarto/
+.Renviron
+.Rhistory
+.RData
+*_cache/
+*_files/
+
+/.quarto/
+**/*.quarto_ipynb
