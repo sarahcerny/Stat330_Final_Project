@@ -24,9 +24,9 @@ Our intended audience would be teachers, school administrators, students, and pa
 
 ## Data
 
-This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.
+This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We use the Portuguese language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.
 
-The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable is each student's final grade G3 on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license Cortez & Silva, 2008.
+The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable is each student's final grade G3 on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade.
 
 First we load the packages and read in the data. We also make school a factor since we use it later.
 
@@ -82,11 +82,11 @@ student_dat |>
   head()
 ```
 
-<write more here>
+
 
 ## Baseline Model
 
-Our baseline model is a multiple linear regression that predicts final grade (G3) using study time, absences, mother's education, father's education, and past class failures. We chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits, attendance, and family support. We left out the first and second period grades (G1 and G2) on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at.
+Our baseline model is a multiple linear regression that predicts final grade G3 using study time, absences, mother's education, father's education, and past class failures. We chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits, attendance, and family support. We left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at.
 
 ```{r}
 base_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = student_dat)
@@ -94,9 +94,8 @@ summary(base_mod)
 confint(base_mod)
 ```
 
-Holding absences, parents' education, and past failures constant, each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale (95% CI: 0.44 to 0.98). The confidence interval doesn't include 0, so there seems to be a positive association, but the increase is pretty small. The model only explains about 22% of the variation in final grades (R² = 0.222), so there is still a lot it doesn't explain. There are also a few students with final grades of 0 that don't fit the model very well, and the biggest residual is about -13 points.
+Holding absences, parents education, and past failures constant, each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale 95% CI: 0.44 to 0.98 The confidence interval doesn't include 0, so there seems to be a positive association, but the increase is pretty small. The model only explains about 22% of the variation in final grades R² = 0.222, so there is still a lot it doesn't explain. There are also a few students with final grades of 0 that don't fit the model very well, and the biggest residual is about -13 points.
 
-<write more here>
 
 Here is a predicted final grade with a 95% prediction interval for a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3.
 
@@ -106,11 +105,10 @@ new_student <- data.frame(studytime = 3, absences = 2, Medu = 3, Fedu = 3, failu
 predict(base_mod, newdata = new_student, interval = "prediction")
 ```
 
-<your response here>
 
 ## Categorical Variables and Interactions
 
-The baseline only uses numeric predictors, so here we add which school the student goes to (GP is the baseline). Then we check whether the effect of study time is different at the two schools by adding an interaction between study time and school.
+The baseline only uses numeric predictors, so here we add which school the student goes to GP is the baseline. Then we check whether the effect of study time is different at the two schools by adding an interaction between study time and school.
 
 ```{r}
 add_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures + school,
@@ -121,7 +119,6 @@ inter_mod <- lm(G3 ~ studytime * school + absences + Medu + Fedu + failures,
 summary(inter_mod)
 ```
 
-<your response here>
 
 We use a partial F-test to see if the interaction helps the model. The null hypothesis is that the study time by school interaction coefficient is 0, and the alternative is that it is not 0.
 
@@ -129,7 +126,6 @@ We use a partial F-test to see if the interaction helps the model. The null hypo
 anova(add_mod, inter_mod)
 ```
 
-<your response here>
 
 Here we plot the fitted lines for each school.
 
@@ -141,7 +137,6 @@ ggplot(student_dat, aes(x = studytime, y = G3, color = school)) +
   theme_bw()
 ```
 
-<your response here>
 
 ## Cross-Validation
 
@@ -172,11 +167,9 @@ cv_table <- tibble(
 knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
 ```
 
-<your response here>
 
 ## Conclusions and Limitations
 
-<your response here>
 
 ## References
 
