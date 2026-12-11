@@ -3,7 +3,7 @@ title: "Does Study Time Matter? Final Grades in Portuguese Secondary Schools"
 subtitle: "STAT 330 Portfolio Project"
 author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny:)"
 date: today
-date-format: "MMMM D, YYYY"
+date-format: "12, 10, 2026"
 ---
 
 ```{r}
@@ -253,7 +253,7 @@ Students who report more weekly study time tend to earn higher final grades, eve
 ## Sources {.unnumbered}
 
 ::: sources
-Cortez, P. (2008). *Student Performance* \[Dataset\]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5TG7T> (CC BY 4.0)
+Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5TG7T> (CC BY 4.0)
 
 Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. In *Proceedings of the 5th Future Business Technology Conference (FUBUTEC 2008)*. EUROSIS.
 
