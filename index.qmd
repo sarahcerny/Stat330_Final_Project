@@ -100,7 +100,6 @@ school_ci <- confint(add_mod)["schoolMS", ]
 gp_slope <- coef(inter_mod)["studytime"]
 ms_slope <- coef(inter_mod)["studytime"] + coef(inter_mod)["studytime:schoolMS"]
 
-# same school model without the students who have a grade of 0
 add_nozero <- update(add_mod, data = filter(student_dat, G3 > 0))
 ```
 
@@ -182,7 +181,6 @@ cv_table <- tibble(
 )
 cv_table$`Folds beating baseline`[2] <- "-"
 
-# how many predictors the sparser LASSO keeps on the full data
 lasso_full <- cv.glmnet(x, y, alpha = 1)
 lasso_coef <- as.matrix(coef(lasso_full, s = "lambda.1se"))[-1, ]
 lasso_kept <- names(lasso_coef)[lasso_coef != 0]
