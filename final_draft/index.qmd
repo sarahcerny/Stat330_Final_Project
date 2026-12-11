@@ -1,4 +1,4 @@
----
+--- 
 title: "Does Study Time Matter? Grades in Portuguese Secondary Schools"
 subtitle: "Teachers and families want to know which habits and circumstances go along with higher grades, and which students may need support early."
 author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny"
