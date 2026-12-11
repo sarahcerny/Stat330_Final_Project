@@ -10,14 +10,14 @@ We used Claude (Anthropic, Claude Sonnet 5.5, chat interface) on December 10, 20
 
 ## Substantive prompts
 
-**Prompt 1 (main request).** We uploaded our proposal PDF, the proposal template, `student-por.csv`, and the completed in-class activities for Units 1 to 6, and asked: *"Using all the complete ICA documents, meet the requirements of the final project proposal using 'student-por.csv'."* We pasted the final-project submission requirements, including the 750 to 1,000 word limit on narrative prose, the limit of four primary figures or tables, two advanced course elements from different method families, an AI-supported extension that appears substantively on the case-study page, and this page's required contents.
+**Prompt 1 (main request).** We uploaded our proposal PDF, `student-por.csv`, and the in-class activities to act as a guide for us as we worked through this project. Using ClaudeCode, were were able to understand how to navigate through our study based on ideas and concepts learned in class.
 
 **Prompt context supplied by our proposal.** Our proposal fixed the research question (study habits, attendance, and family educational support versus final grade), the exclusion of the first- and second-period grades G1 and G2, the five-predictor baseline `G3 ~ studytime + absences + Medu + Fedu + failures`, and the two directions we wanted to pursue (variable selection with LASSO and cross-validation to compare models). Claude was asked to build from these rather than replace them.
 
 ## Group decisions
 
 | Decision | Basis |
-|---|---|
+|------------------------------------|------------------------------------|
 | Keep G1 and G2 out of every model | Our proposal: they nearly duplicate G3 and would hide the behaviors and family factors we want to study |
 | Keep the five-predictor baseline unchanged | Our proposal; its output was reproduced exactly (same coefficients and confidence intervals) |
 | Treat study time as a 1 to 4 numeric band score | Our proposal; simple to interpret, with the limitation stated on the case-study page |

@@ -251,7 +251,6 @@ ggplot(top10, aes(x = pct, y = reorder(label, pct), fill = group)) +
   theme(legend.position = "top")
 ```
 
-
 Five predictors were stable (@fig-stability): `r paste(stable_labels, collapse = ", ")`. Study time was kept in `r round(100 * keep_pct["studytime"])`% of resamples and school in `r round(100 * keep_pct["schoolMS"])`%. Mother's and father's education were kept in `r round(100 * keep_pct["Medu"])`% and `r round(100 * keep_pct["Fedu"])`% of resamples, and absences in only `r round(100 * keep_pct["absences"])`%. A Python re-run with a different LASSO implementation matched R's selection frequencies within 0.08 and gave the same stable set.
 
 ## What this means
