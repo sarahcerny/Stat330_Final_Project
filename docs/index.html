@@ -6,9 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Alyssa Bair, Danny Ornelas, Sarah Cerny">
+<meta name="author" content="Alyssa Bair, Daniel Ornelas, Sarah Cerny">
+<meta name="description" content="How study time, absences, parents’ education, and school are associated with final grades for 649 Portuguese secondary school students, using regression, interactions, cross-validation, and a LASSO bootstrap check.">
 
-<title>Study Habits, Attendance, and Family Support in Portuguese Secondary School Grades – STAT 330 Final Project</title>
+<title>Does Study Time Matter? Grades in Portuguese Secondary Schools – STAT 330 Final Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -159,13 +160,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#one-useful-first-look" id="toc-one-useful-first-look" class="nav-link" data-scroll-target="#one-useful-first-look">One Useful First look</a></li>
-  <li><a href="#baseline-model" id="toc-baseline-model" class="nav-link" data-scroll-target="#baseline-model">Baseline Model</a></li>
-  <li><a href="#categorical-variables-and-interactions" id="toc-categorical-variables-and-interactions" class="nav-link" data-scroll-target="#categorical-variables-and-interactions">Categorical Variables and Interactions</a></li>
-  <li><a href="#cross-validation" id="toc-cross-validation" class="nav-link" data-scroll-target="#cross-validation">Cross-Validation</a></li>
-  <li><a href="#conclusions-and-limitations" id="toc-conclusions-and-limitations" class="nav-link" data-scroll-target="#conclusions-and-limitations">Conclusions and Limitations</a></li>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#what-the-baseline-shows" id="toc-what-the-baseline-shows" class="nav-link" data-scroll-target="#what-the-baseline-shows">What the baseline shows</a></li>
+  <li><a href="#going-beyond-the-baseline" id="toc-going-beyond-the-baseline" class="nav-link" data-scroll-target="#going-beyond-the-baseline">Going beyond the baseline</a>
+  <ul class="collapse">
+  <li><a href="#does-the-study-time-pattern-differ-between-the-two-schools" id="toc-does-the-study-time-pattern-differ-between-the-two-schools" class="nav-link" data-scroll-target="#does-the-study-time-pattern-differ-between-the-two-schools">Does the study time pattern differ between the two schools?</a></li>
+  <li><a href="#which-model-predicts-best-for-new-students" id="toc-which-model-predicts-best-for-new-students" class="nav-link" data-scroll-target="#which-model-predicts-best-for-new-students">Which model predicts best for new students?</a></li>
+  </ul></li>
+  <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
+  <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
+  <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -175,10 +179,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Study Habits, Attendance, and Family Support in Portuguese Secondary School Grades</h1>
-<p class="subtitle lead">STAT 330 Portfolio Project</p>
+<h1 class="title">Does Study Time Matter? Grades in Portuguese Secondary Schools</h1>
+<p class="subtitle lead">Teachers and families want to know which habits and circumstances go along with higher grades, and which students may need support early.</p>
 </div>
 
+<div>
+  <div class="description">
+    How study time, absences, parents’ education, and school are associated with final grades for 649 Portuguese secondary school students, using regression, interactions, cross-validation, and a LASSO bootstrap check.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -186,10 +195,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Alyssa Bair, Danny Ornelas, Sarah Cerny </p>
+             <p>Alyssa Bair, Daniel Ornelas, Sarah Cerny </p>
           </div>
   </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December-10-2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -199,110 +214,61 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Group members:</strong> Alyssa Bair, Danny Ornelas, Sarah Cerny</p>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>How are students’ study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?</p>
-<p>Our intended audience would be teachers, school administrators, students, and parents of these students.</p>
-<p>Understanding the factors associated with students’ grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.</p>
-</section>
-<section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>https://archive.ics.uci.edu/dataset/320/student+performance</p>
-<p>This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We plan to use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.</p>
-<p>The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable will be each student’s final grade, on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures.</p>
-<p>This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student’s final grade. We can use regression analysis to examine the relationships between these predictors and final grades, and determine whih are most useful when predicting a student’s grade.</p>
-<p>The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license. This means we can download, use, and share the data as long as we give proper credit to the source!</p>
 <div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gridExtra)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>student_dat <span class="ot">&lt;-</span> <span class="fu">read_delim</span>(<span class="st">"data/student-por.csv"</span>, <span class="at">delim =</span> <span class="st">";"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">school =</span> <span class="fu">factor</span>(school))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(student_dat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 33
-  school sex     age address famsize Pstatus  Medu  Fedu Mjob     Fjob    reason
-  &lt;fct&gt;  &lt;chr&gt; &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; 
-1 GP     F        18 U       GT3     A           4     4 at_home  teacher course
-2 GP     F        17 U       GT3     T           1     1 at_home  other   course
-3 GP     F        15 U       LE3     T           1     1 at_home  other   other 
-4 GP     F        15 U       GT3     T           4     2 health   servic… home  
-5 GP     F        16 U       GT3     T           3     3 other    other   home  
-6 GP     M        16 U       LE3     T           4     3 services other   reput…
-# ℹ 22 more variables: guardian &lt;chr&gt;, traveltime &lt;dbl&gt;, studytime &lt;dbl&gt;,
-#   failures &lt;dbl&gt;, schoolsup &lt;chr&gt;, famsup &lt;chr&gt;, paid &lt;chr&gt;,
-#   activities &lt;chr&gt;, nursery &lt;chr&gt;, higher &lt;chr&gt;, internet &lt;chr&gt;,
-#   romantic &lt;chr&gt;, famrel &lt;dbl&gt;, freetime &lt;dbl&gt;, goout &lt;dbl&gt;, Dalc &lt;dbl&gt;,
-#   Walc &lt;dbl&gt;, health &lt;dbl&gt;, absences &lt;dbl&gt;, G1 &lt;dbl&gt;, G2 &lt;dbl&gt;, G3 &lt;dbl&gt;</code></pre>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmnet)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>student_dat <span class="ot">&lt;-</span> <span class="fu">read_delim</span>(<span class="st">"data/student-por.csv"</span>, <span class="at">delim =</span> <span class="st">";"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">school =</span> <span class="fu">factor</span>(school))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-</div>
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>Do students who study more earn better grades, and which students might need extra support? Teachers, administrators, students, and parents all want to know, so we ask: <strong>how are study habits, school attendance, and family educational support associated with final grades in Portuguese secondary schools?</strong> We use the Portuguese-language data from the UCI Machine Learning Repository (Cortez &amp; Silva, 2008), where each of the 649 rows is one student at one of two secondary schools.</p>
+<p>Our response is the final grade (G3) on a 0 to 20 scale, and our main predictors are study time, absences, parents’ education, and past failures. We left out the first and second period grades (G1 and G2) on purpose because they are so closely related to G3 that they could hide the effects we actually want to look at. This is observational data from two schools, so everything here is an association, not proof that one thing causes another.</p>
 </section>
-<section id="one-useful-first-look" class="level2">
-<h2 class="anchored" data-anchor-id="one-useful-first-look">One Useful First look</h2>
-<p>Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p_study <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(studytime), <span class="at">y =</span> G3)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Study time group"</span>, <span class="at">y =</span> <span class="st">"Final grade"</span>) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>p_fail <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(failures), <span class="at">y =</span> G3)) <span class="sc">+</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Past class failures"</span>, <span class="at">y =</span> <span class="st">"Final grade"</span>) <span class="sc">+</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>p_medu <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(Medu), <span class="at">y =</span> G3)) <span class="sc">+</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mother's education level"</span>, <span class="at">y =</span> <span class="st">"Final grade"</span>) <span class="sc">+</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>p_abs <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> absences, <span class="at">y =</span> G3)) <span class="sc">+</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Absences"</span>, <span class="at">y =</span> <span class="st">"Final grade"</span>) <span class="sc">+</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(p_study, p_fail, p_medu, p_abs, <span class="at">nrow =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="what-the-baseline-shows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-baseline-shows">What the baseline shows</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>student_dat <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">study_band =</span> <span class="fu">factor</span>(studytime, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                             <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"&lt; 2 h"</span>, <span class="st">"2-5 h"</span>, <span class="st">"5-10 h"</span>, <span class="st">"&gt; 10 h"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> study_band, <span class="at">y =</span> G3)) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>, <span class="at">shape =</span> <span class="dv">18</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weekly study time"</span>, <span class="at">y =</span> <span class="st">"Final grade (0-20)"</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>n_zero <span class="ot">&lt;-</span> <span class="fu">sum</span>(student_dat<span class="sc">$</span>G3 <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>zero_ms <span class="ot">&lt;-</span> <span class="fu">sum</span>(student_dat<span class="sc">$</span>G3 <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> student_dat<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-study" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-study-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Final grade by weekly study time. Boxes show quartiles, points are individual students (jittered), and red diamonds are group means.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Students who study more tend to have higher final grades. The median grade increases from the lowest study time group to the 5-10 hour group, then levels off for students who study over 10 hours. There are also a few students with grades close to 0 in the two lowest study time groups. Since this is observational data, it shows an association between study time and grades but doesn’t prove that studying more causes higher grades.</p>
-<p>A few students have a final grade of exactly 0, so here is how many there are.</p>
+<p>Students who study more tend to have higher final grades (<a href="#fig-study" class="quarto-xref">Figure&nbsp;1</a>). The median grade goes up from the lowest study time group to the 5 to 10 hour group, then levels off for students who study over 10 hours. A few students have a final grade of exactly 0 (15 students, 14 of them at school MS), and the data don’t say why.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(student_dat<span class="sc">$</span>G3 <span class="sc">==</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 15</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>student_dat <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(G3 <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(G1, G2, G3, studytime, absences, failures) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 6
-     G1    G2    G3 studytime absences failures
-  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1    11     9     0         1        0        2
-2     7     0     0         2        0        0
-3     8     7     0         2        0        0
-4     7     0     0         1        0        1
-5     4     0     0         1        0        1
-6     8     6     0         1        0        1</code></pre>
-</div>
-</div>
-</section>
-<section id="baseline-model" class="level2">
-<h2 class="anchored" data-anchor-id="baseline-model">Baseline Model</h2>
-<p>Our baseline model is a multiple linear regression that predicts final grade G3 using study time, absences, mother’s education, father’s education, and past class failures. We chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits, attendance, and family support. We left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>base_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> student_dat)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(base_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>base_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> student_dat)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(base_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -328,70 +294,41 @@ Residual standard error: 2.861 on 643 degrees of freedom
 Multiple R-squared:  0.222, Adjusted R-squared:  0.2159 
 F-statistic: 36.69 on 5 and 643 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(base_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                  2.5 %      97.5 %
-(Intercept)  8.86855524 10.47984724
-studytime    0.43896320  0.98137596
-absences    -0.06937734  0.02711175
-Medu         0.08154006  0.59536256
-Fedu        -0.05367621  0.47516370
-failures    -2.18349111 -1.41435101</code></pre>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>base_coef <span class="ot">&lt;-</span> <span class="fu">coef</span>(base_mod)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>base_ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(base_mod)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(base_mod)<span class="sc">$</span>r.squared</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># same model without the students who have a grade of 0</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>base_nozero <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">data =</span> <span class="fu">filter</span>(student_dat, G3 <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>max_vif <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">vif</span>(base_mod))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>max_cook <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">cooks.distance</span>(base_mod))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># a made-up student</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>new_student <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">studytime =</span> <span class="dv">3</span>, <span class="at">absences =</span> <span class="dv">2</span>, <span class="at">Medu =</span> <span class="dv">3</span>, <span class="at">Fedu =</span> <span class="dv">3</span>, <span class="at">failures =</span> <span class="dv">0</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>pred_new <span class="ot">&lt;-</span> <span class="fu">predict</span>(base_mod, <span class="at">newdata =</span> new_student, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-</div>
-<p>Holding absences, parents education, and past failures constant, each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale 95% CI: 0.44 to 0.98 The confidence interval doesn’t include 0, so there seems to be a positive association, but the increase is pretty small. The model only explains about 22% of the variation in final grades R² = 0.222, so there is still a lot it doesn’t explain. There are also a few students with final grades of 0 that don’t fit the model very well, and the biggest residual is about -13 points.</p>
-<p>Here is a predicted final grade with a 95% prediction interval for a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>new_student <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">studytime =</span> <span class="dv">3</span>, <span class="at">absences =</span> <span class="dv">2</span>, <span class="at">Medu =</span> <span class="dv">3</span>, <span class="at">Fedu =</span> <span class="dv">3</span>, <span class="at">failures =</span> <span class="dv">0</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(base_mod, <span class="at">newdata =</span> new_student, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>       fit      lwr      upr
-1 13.41003 7.779477 19.04058</code></pre>
-</div>
-</div>
+<p>Our baseline model is a multiple linear regression of G3 on study time, absences, mother’s education, father’s education, and past failures. We chose it because the grade is numeric and these predictors match the study habits, attendance, and family support in our question. Holding the other predictors constant, each increase of one study time group is associated with a final grade about 0.71 points higher on the 0 to 20 scale (95% CI: 0.44 to 0.98). The interval doesn’t include 0, so there seems to be a positive association, but the increase is pretty small. Each past failure goes with a grade about 1.8 points lower (95% CI: 1.41 to 2.18).</p>
+<p>The model only explains about 22% of the variation in final grades, so there is still a lot it doesn’t explain. The students with a grade of 0 don’t fit well, and the biggest residual is about -13 points. Without them, the study time coefficient is 0.55. The largest VIF is 1.74 and the largest Cook’s distance is 0.04, so multicollinearity and influential points don’t look like a big problem.</p>
+<p>For a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3, the predicted grade is 13.41 with a 95% prediction interval of 7.78 to 19.04. The interval is wide because it covers how much individual students differ, not just the average.</p>
 </section>
-<section id="categorical-variables-and-interactions" class="level2">
-<h2 class="anchored" data-anchor-id="categorical-variables-and-interactions">Categorical Variables and Interactions</h2>
-<p>The baseline only uses numeric predictors, so here we add which school the student goes to GP is the baseline. Then we check whether the effect of study time is different at the two schools by adding an interaction between study time and school.</p>
+<section id="going-beyond-the-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
+<section id="does-the-study-time-pattern-differ-between-the-two-schools" class="level3">
+<h3 class="anchored" data-anchor-id="does-the-study-time-pattern-differ-between-the-two-schools">Does the study time pattern differ between the two schools?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>add_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures <span class="sc">+</span> school,</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">data =</span> student_dat)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>inter_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">*</span> school <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> student_dat)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(inter_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = G3 ~ studytime * school + absences + Medu + Fedu + 
-    failures, data = student_dat)
-
-Residuals:
-     Min       1Q   Median       3Q      Max 
--12.2643  -1.5196  -0.0546   1.7199   6.9332 
-
-Coefficients:
-                   Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)        11.01657    0.49615  22.204  &lt; 2e-16 ***
-studytime           0.51439    0.16565   3.105  0.00199 ** 
-schoolMS           -1.92711    0.59136  -3.259  0.00118 ** 
-absences           -0.04940    0.02449  -2.017  0.04413 *  
-Medu                0.22915    0.12930   1.772  0.07685 .  
-Fedu                0.16411    0.13201   1.243  0.21426    
-failures           -1.72900    0.19233  -8.990  &lt; 2e-16 ***
-studytime:schoolMS  0.28655    0.28873   0.992  0.32136    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 2.794 on 641 degrees of freedom
-Multiple R-squared:  0.2604,    Adjusted R-squared:  0.2523 
-F-statistic: 32.24 on 7 and 641 DF,  p-value: &lt; 2.2e-16</code></pre>
-</div>
-</div>
-<p>We use a partial F-test to see if the interaction helps the model. The null hypothesis is that the study time by school interaction coefficient is 0, and the alternative is that it is not 0.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(add_mod, inter_mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>add_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures <span class="sc">+</span> school, <span class="at">data =</span> student_dat)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>inter_mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">*</span> school <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> student_dat)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>f_test <span class="ot">&lt;-</span> <span class="fu">anova</span>(add_mod, inter_mod)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>f_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Analysis of Variance Table
 
@@ -401,78 +338,231 @@ Model 2: G3 ~ studytime * school + absences + Medu + Fedu + failures
 1    642 5010.0                           
 2    641 5002.3  1    7.6862 0.9849 0.3214</code></pre>
 </div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>f_stat <span class="ot">&lt;-</span> f_test<span class="sc">$</span>F[<span class="dv">2</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>f_p <span class="ot">&lt;-</span> f_test<span class="sc">$</span><span class="st">`</span><span class="at">Pr(&gt;F)</span><span class="st">`</span>[<span class="dv">2</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>school_ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(add_mod)[<span class="st">"schoolMS"</span>, ]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>gp_slope <span class="ot">&lt;-</span> <span class="fu">coef</span>(inter_mod)[<span class="st">"studytime"</span>]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ms_slope <span class="ot">&lt;-</span> <span class="fu">coef</span>(inter_mod)[<span class="st">"studytime"</span>] <span class="sc">+</span> <span class="fu">coef</span>(inter_mod)[<span class="st">"studytime:schoolMS"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-<p>Here we plot the fitted lines for each school.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> studytime, <span class="at">y =</span> G3, <span class="at">color =</span> school)) <span class="sc">+</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">predict</span>(inter_mod)), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Study time group"</span>, <span class="at">y =</span> <span class="st">"Final grade"</span>, <span class="at">color =</span> <span class="st">"School"</span>) <span class="sc">+</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">studytime =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">school =</span> <span class="fu">c</span>(<span class="st">"GP"</span>, <span class="st">"MS"</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>grid<span class="sc">$</span>absences <span class="ot">&lt;-</span> <span class="fu">mean</span>(student_dat<span class="sc">$</span>absences)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>grid<span class="sc">$</span>Medu <span class="ot">&lt;-</span> <span class="fu">mean</span>(student_dat<span class="sc">$</span>Medu)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>grid<span class="sc">$</span>Fedu <span class="ot">&lt;-</span> <span class="fu">mean</span>(student_dat<span class="sc">$</span>Fedu)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>grid<span class="sc">$</span>failures <span class="ot">&lt;-</span> <span class="fu">mean</span>(student_dat<span class="sc">$</span>failures)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">cbind</span>(grid, <span class="fu">predict</span>(inter_mod, <span class="at">newdata =</span> grid, <span class="at">interval =</span> <span class="st">"confidence"</span>))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(student_dat, <span class="fu">aes</span>(<span class="at">x =</span> studytime, <span class="at">y =</span> G3, <span class="at">color =</span> school)) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> grid, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr, <span class="at">fill =</span> school),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> grid, <span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"&lt; 2 h"</span>, <span class="st">"2-5 h"</span>, <span class="st">"5-10 h"</span>, <span class="st">"&gt; 10 h"</span>)) <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Weekly study time"</span>, <span class="at">y =</span> <span class="st">"Final grade (0-20)"</span>, <span class="at">color =</span> <span class="st">"School"</span>, <span class="at">fill =</span> <span class="st">"School"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<div id="fig-school" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-school-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-school-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-school-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Fitted final grade by weekly study time group for each school, with 95% confidence bands. Other predictors are held at their average values. Points are individual students (jittered).
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The baseline only has numeric predictors, so we added school as a categorical predictor (GP is the baseline) and then a study time by school interaction, which lets each school have its own study time slope. We use a partial F-test to compare the models with and without the interaction. The null hypothesis is that the interaction coefficient is 0. Students at MS have grades about 1.39 points lower than GP students with the same study time and background (95% CI: 0.91 to 1.87). The interaction isn’t supported (F = 0.98, p = 0.32), and the study time slope is 0.51 at GP and 0.8 at MS (<a href="#fig-school" class="quarto-xref">Figure&nbsp;2</a>). So there is a gap between the schools, but study time goes with grades in a similar way at both.</p>
 </section>
-<section id="cross-validation" class="level2">
-<h2 class="anchored" data-anchor-id="cross-validation">Cross-Validation</h2>
-<p>We use cross-validation to compare models using held-out RMSE, like we did in Homework 3. This shows which model predicts grades best for new students and if a simpler model works just as well. Here we compare the baseline model with the interaction model using 10 folds.</p>
+<section id="which-model-predicts-best-for-new-students" class="level3">
+<h3 class="anchored" data-anchor-id="which-model-predicts-best-for-new-students">Which model predicts best for new students?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(student_dat)))</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>rmse_base <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">10</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>rmse_inter <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">10</span>)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">&lt;-</span> student_dat[folds <span class="sc">!=</span> i, ]</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  test <span class="ot">&lt;-</span> student_dat[folds <span class="sc">==</span> i, ]</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  base_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> train)</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  rmse_base[i] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(base_fit, test))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  inter_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">*</span> school <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> train)</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>  rmse_inter[i] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(inter_fit, test))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>cv_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Interaction model"</span>),</span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">CV RMSE</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">mean</span>(rmse_base), <span class="fu">mean</span>(rmse_inter)), <span class="dv">2</span>)</span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cv_table, <span class="at">caption =</span> <span class="st">"10-fold cross-validated RMSE (grade points on the 0-20 scale)."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dat_x <span class="ot">&lt;-</span> student_dat <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>G1, <span class="sc">-</span>G2, <span class="sc">-</span>G3)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> ., <span class="at">data =</span> dat_x)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> student_dat<span class="sc">$</span>G3</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">330</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">length.out =</span> <span class="fu">nrow</span>(student_dat)))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="at">nrow =</span> <span class="dv">10</span>, <span class="at">ncol =</span> <span class="dv">6</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(rmse) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"mean_only"</span>, <span class="st">"base"</span>, <span class="st">"school"</span>, <span class="st">"inter"</span>, <span class="st">"full"</span>, <span class="st">"lasso"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">&lt;-</span> student_dat[folds <span class="sc">!=</span> i, ]</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  test <span class="ot">&lt;-</span> student_dat[folds <span class="sc">==</span> i, ]</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"mean_only"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">mean</span>(train<span class="sc">$</span>G3))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  fit_base <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> train)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"base"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(fit_base, test))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  fit_school <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures <span class="sc">+</span> school, <span class="at">data =</span> train)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"school"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(fit_school, test))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  fit_inter <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> studytime <span class="sc">*</span> school <span class="sc">+</span> absences <span class="sc">+</span> Medu <span class="sc">+</span> Fedu <span class="sc">+</span> failures, <span class="at">data =</span> train)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"inter"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(fit_inter, test))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>  fit_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(G3 <span class="sc">~</span> . <span class="sc">-</span> G1 <span class="sc">-</span> G2, <span class="at">data =</span> train)</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"full"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((test<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">predict</span>(fit_full, test))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  fit_lasso <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(x[folds <span class="sc">!=</span> i, ], y[folds <span class="sc">!=</span> i], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  pred_lasso <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_lasso, x[folds <span class="sc">==</span> i, ], <span class="at">s =</span> <span class="st">"lambda.min"</span>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  rmse[i, <span class="st">"lasso"</span>] <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y[folds <span class="sc">==</span> i] <span class="sc">-</span> pred_lasso)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>cv_means <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(rmse)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>beat_base <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(rmse <span class="sc">&lt;</span> rmse[, <span class="st">"base"</span>])</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>cv_table <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"Mean only"</span>, <span class="st">"Baseline (5 predictors)"</span>, <span class="st">"Baseline + school"</span>,</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Baseline + school x study time"</span>, <span class="st">"Full model (all predictors)"</span>, <span class="st">"LASSO"</span>),</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">CV RMSE</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(cv_means, <span class="dv">2</span>),</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(<span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> beat_base), <span class="st">"%"</span>)</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>cv_table<span class="sc">$</span><span class="st">`</span><span class="at">Folds beating baseline</span><span class="st">`</span>[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="st">"-"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(cv_table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Held-out RMSE (final grade points) from 10-fold cross-validation. Lower is better. The last column is the share of folds where the model beat the baseline.
+</figcaption>
+<div aria-describedby="tbl-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>10-fold cross-validated RMSE (grade points on the 0-20 scale).</caption>
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
 <th style="text-align: right;">CV RMSE</th>
+<th style="text-align: left;">Folds beating baseline</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Baseline</td>
-<td style="text-align: right;">2.86</td>
+<td style="text-align: left;">Mean only</td>
+<td style="text-align: right;">3.22</td>
+<td style="text-align: left;">0%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Interaction model</td>
+<td style="text-align: left;">Baseline (5 predictors)</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Baseline + school</td>
 <td style="text-align: right;">2.80</td>
+<td style="text-align: left;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Baseline + school x study time</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: left;">100%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Full model (all predictors)</td>
+<td style="text-align: right;">2.73</td>
+<td style="text-align: left;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LASSO</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: left;">90%</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+</figure>
+</div>
+</div>
+<p>To compare models, we used 10-fold cross-validation and held-out RMSE, like we did in Homework 3. For each fold we fit the model on the training students and measured the error on the held-out students (<a href="#tbl-cv" class="quarto-xref">Table&nbsp;1</a>). Guessing the average grade for everyone gives an RMSE of 3.22 points, and the baseline gives 2.86. Adding school gives 2.8, and the interaction model gives 2.8. The full model gives 2.73 and LASSO gives 2.75. The interaction adds almost nothing, which matches the F-test, and the bigger models only improve predictions by a small amount.</p>
 </section>
-<section id="conclusions-and-limitations" class="level2">
-<h2 class="anchored" data-anchor-id="conclusions-and-limitations">Conclusions and Limitations</h2>
+</section>
+<section id="a-new-direction-with-ai" class="level2">
+<h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
+<p>The full model has 30 possible predictors, and we wanted to know which ones are reliably useful. With help from Claude (see the <a href="./ai-use.html">AI-use record</a>), we added a bootstrap check on LASSO, which goes beyond what we covered in class. We resampled the students with replacement 200 times, ran LASSO with cross-validation on each resample, and counted how often each predictor was kept. We call a predictor stable if it was kept in at least 70% of resamples, a simplified version of stability selection (Meinshausen &amp; Bühlmann, 2010).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>n_boot <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>kept <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="at">nrow =</span> n_boot, <span class="at">ncol =</span> <span class="fu">ncol</span>(x))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(kept) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(x)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (b <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_boot) {</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(x), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(x[rows, ], y[rows], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  coefs <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">coef</span>(fit, <span class="at">s =</span> <span class="st">"lambda.1se"</span>))[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  kept[b, ] <span class="ot">&lt;-</span> coefs <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>keep_pct <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(kept)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>stable <span class="ot">&lt;-</span> <span class="fu">names</span>(keep_pct)[keep_pct <span class="sc">&gt;=</span> <span class="fl">0.70</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>top10 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">predictor =</span> <span class="fu">names</span>(keep_pct), <span class="at">pct =</span> keep_pct) <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(pct)) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">ifelse</span>(pct <span class="sc">&gt;=</span> <span class="fl">0.7</span>, <span class="st">"Stable"</span>, <span class="st">"Not stable"</span>))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(top10, <span class="fu">aes</span>(<span class="at">x =</span> pct, <span class="at">y =</span> <span class="fu">reorder</span>(predictor, pct), <span class="at">fill =</span> group)) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.7</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Stable"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Not stable"</span> <span class="ot">=</span> <span class="st">"gray"</span>)) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Share of resamples keeping the predictor"</span>, <span class="at">y =</span> <span class="st">"Predictor"</span>, <span class="at">fill =</span> <span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-stability" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-stability-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Share of bootstrap resamples in which each predictor was kept by LASSO. The dashed line marks the 70% cutoff. The ten most often kept predictors are shown.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>5 predictors were stable (<a href="#fig-stability" class="quarto-xref">Figure&nbsp;3</a>): schoolMS, studytime, failures, higheryes, Dalc. Study time was kept in 98% of resamples and school in 100%. Mother’s and father’s education were kept in 68% and 52% of resamples, and absences in only 14%.</p>
+</section>
+<section id="what-this-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
+<p>Yes, students who study more tend to earn higher final grades, about 0.71 points per study time group after accounting for past failures and parents’ education, and this holds at both schools. The evidence is statistically strong but practically modest. Our baseline explains about 22% of the variation in grades, and even the best model misses by about 2.7 points. Parents’ education and absences show weaker links.</p>
+<p>There are some limitations. The students with a grade of 0 are unexplained and mostly at one school, and motivation isn’t measured but could affect both studying and grades. Study time is also self-reported in four broad bands. A good next step would be to model the zero-grade students separately, ideally with actual study hours.</p>
+</section>
+<section id="data-and-code" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
+<ul>
+<li><strong>Data:</strong> Cortez, P. (2008). <em>Student Performance</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5TG7T" class="uri">https://doi.org/10.24432/C5TG7T</a> (CC BY 4.0). The CSV is in the <code>data/</code> folder.</li>
+<li><strong>Repository:</strong> <a href="https://github.com/sarahcerny/Stat330_Final_Project">GitHub Repo</a></li>
+<li><a href="./ai-use.html">AI-use record</a></li>
+</ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>Cortez, P., &amp; Silva, A. (2008). Using data mining to predict secondary school student performance. <em>Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)</em>, 5-12. Data from the UCI Machine Learning Repository: <a href="https://archive.ics.uci.edu/dataset/320/student+performance" class="uri">https://archive.ics.uci.edu/dataset/320/student+performance</a></p>
+<p>Cortez, P., &amp; Silva, A. (2008). Using data mining to predict secondary school student performance. <em>Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)</em>, 5-12.</p>
+<p>Meinshausen, N., &amp; Bühlmann, P. (2010). Stability selection. <em>Journal of the Royal Statistical Society: Series B</em>, 72(4), 417-473.</p>
 
 
 </section>

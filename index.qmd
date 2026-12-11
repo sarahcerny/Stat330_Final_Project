@@ -1,182 +1,244 @@
 ---
-title: "Study Habits, Attendance, and Family Support in Portuguese Secondary School Grades"
-subtitle: "STAT 330 Portfolio Project"
-author: "Alyssa Bair, Danny Ornelas, Sarah Cerny"
+title: "Does Study Time Matter? Grades in Portuguese Secondary Schools"
+subtitle: "Teachers and families want to know which habits and circumstances go along with higher grades, and which students may need support early."
+author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny"
+date: "12-10-2026"
+date-format: "MMMM-DD-YYYY"
+description: "How study time, absences, parents' education, and school are associated with final grades for 649 Portuguese secondary school students, using regression, interactions, cross-validation, and a LASSO bootstrap check."
 format:
   html:
-    theme: cosmo
-    toc: true
-    code-fold: false
+    code-fold: true
     code-summary: "Show code"
-    embed-resources: false
 execute:
   warning: false
   message: false
 ---
 
-**Group members:** Alyssa Bair, Danny Ornelas, Sarah Cerny
-
-## Introduction
-
-How are students' study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
-
-Our intended audience would be teachers, school administrators, students, and parents of these students. 
-
-Understanding the factors associated with students' grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.
-
-## Data
-
-https://archive.ics.uci.edu/dataset/320/student+performance
-
-This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We plan to use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires. 
-
-The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable will be each student's final grade, on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. 
-
-This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. We can use regression analysis to examine the relationships between these predictors and final grades, and determine whih are most useful when predicting a student's grade. 
-
-The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license. This means we can download, use, and share the data as long as we give proper credit to the source! 
-
 ```{r}
+#| label: setup
 library(tidyverse)
-library(gridExtra)
+library(glmnet)
+library(car)
+library(knitr)
 
-student_dat <- read_delim("data/student-por.csv", delim = ";") |>
+student_dat <- read_delim("data/student-por.csv", delim = ";", show_col_types = FALSE) |>
   mutate(school = factor(school))
-
-head(student_dat)
 ```
 
-## One Useful First look
+## The question
 
-Here we plot final grade against four of our main predictors. The absences plot uses jittered points with a smoother so we can see the overall trend.
+Do students who study more earn better grades, and which students might need extra support? Teachers, administrators, students, and parents all want to know, so we ask: **how are study habits, school attendance, and family educational support associated with final grades in Portuguese secondary schools?** We use the Portuguese-language data from the UCI Machine Learning Repository (Cortez & Silva, 2008), where each of the `r nrow(student_dat)` rows is one student at one of two secondary schools.
 
-```{r}
-p_study <- ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
-  geom_boxplot() +
-  labs(x = "Study time group", y = "Final grade") +
-  theme_bw()
+Our response is the final grade (G3) on a 0 to 20 scale, and our main predictors are study time, absences, parents' education, and past failures. We left out the first and second period grades (G1 and G2) on purpose because they are so closely related to G3 that they could hide the effects we actually want to look at. This is observational data from two schools, so everything here is an association, not proof that one thing causes another.
 
-p_fail <- ggplot(student_dat, aes(x = factor(failures), y = G3)) +
-  geom_boxplot() +
-  labs(x = "Past class failures", y = "Final grade") +
-  theme_bw()
-
-p_medu <- ggplot(student_dat, aes(x = factor(Medu), y = G3)) +
-  geom_boxplot() +
-  labs(x = "Mother's education level", y = "Final grade") +
-  theme_bw()
-
-p_abs <- ggplot(student_dat, aes(x = absences, y = G3)) +
-  geom_jitter(alpha = 0.4) +
-  geom_smooth(se = FALSE) +
-  labs(x = "Absences", y = "Final grade") +
-  theme_bw()
-
-grid.arrange(p_study, p_fail, p_medu, p_abs, nrow = 2)
-```
-
-Students who study more tend to have higher final grades. The median grade increases from the lowest study time group to the 5-10 hour group, then levels off for students who study over 10 hours. There are also a few students with grades close to 0 in the two lowest study time groups. Since this is observational data, it shows an association between study time and grades but doesn't prove that studying more causes higher grades.
-
-A few students have a final grade of exactly 0, so here is how many there are.
+## What the baseline shows
 
 ```{r}
-sum(student_dat$G3 == 0)
-
+#| label: fig-study
+#| fig-cap: "Final grade by weekly study time. Boxes show quartiles, points are individual students (jittered), and red diamonds are group means."
+#| fig-alt: "Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others."
+#| fig-align: center
 student_dat |>
-  filter(G3 == 0) |>
-  select(G1, G2, G3, studytime, absences, failures) |>
-  head()
+  mutate(study_band = factor(studytime, levels = 1:4,
+                             labels = c("< 2 h", "2-5 h", "5-10 h", "> 10 h"))) |>
+  ggplot(aes(x = study_band, y = G3)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.2, alpha = 0.3) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 4, color = "red") +
+  labs(x = "Weekly study time", y = "Final grade (0-20)") +
+  theme_bw()
+
+n_zero <- sum(student_dat$G3 == 0)
+zero_ms <- sum(student_dat$G3 == 0 & student_dat$school == "MS")
 ```
 
-
-
-## Baseline Model
-
-Our baseline model is a multiple linear regression that predicts final grade G3 using study time, absences, mother's education, father's education, and past class failures. We chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits, attendance, and family support. We left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at.
+Students who study more tend to have higher final grades (@fig-study). The median grade goes up from the lowest study time group to the 5 to 10 hour group, then levels off for students who study over 10 hours. A few students have a final grade of exactly 0 (`r n_zero` students, `r zero_ms` of them at school MS), and the data don't say why.
 
 ```{r}
+#| label: baseline
 base_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = student_dat)
 summary(base_mod)
-confint(base_mod)
-```
 
-Holding absences, parents education, and past failures constant, each increase in study time is associated with about a 0.71 point higher final grade on the 0-20 scale 95% CI: 0.44 to 0.98 The confidence interval doesn't include 0, so there seems to be a positive association, but the increase is pretty small. The model only explains about 22% of the variation in final grades R² = 0.222, so there is still a lot it doesn't explain. There are also a few students with final grades of 0 that don't fit the model very well, and the biggest residual is about -13 points.
+base_coef <- coef(base_mod)
+base_ci <- confint(base_mod)
+r2 <- summary(base_mod)$r.squared
 
+# same model without the students who have a grade of 0
+base_nozero <- lm(G3 ~ studytime + absences + Medu + Fedu + failures,
+                  data = filter(student_dat, G3 > 0))
 
-Here is a predicted final grade with a 95% prediction interval for a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3.
+max_vif <- max(vif(base_mod))
+max_cook <- max(cooks.distance(base_mod))
 
-```{r}
+# a made-up student
 new_student <- data.frame(studytime = 3, absences = 2, Medu = 3, Fedu = 3, failures = 0)
-
-predict(base_mod, newdata = new_student, interval = "prediction")
+pred_new <- predict(base_mod, newdata = new_student, interval = "prediction")
 ```
 
+Our baseline model is a multiple linear regression of G3 on study time, absences, mother's education, father's education, and past failures. We chose it because the grade is numeric and these predictors match the study habits, attendance, and family support in our question. Holding the other predictors constant, each increase of one study time group is associated with a final grade about `r round(base_coef["studytime"], 2)` points higher on the 0 to 20 scale (95% CI: `r round(base_ci["studytime", 1], 2)` to `r round(base_ci["studytime", 2], 2)`). The interval doesn't include 0, so there seems to be a positive association, but the increase is pretty small. Each past failure goes with a grade about `r round(-base_coef["failures"], 2)` points lower (95% CI: `r round(-base_ci["failures", 2], 2)` to `r round(-base_ci["failures", 1], 2)`).
 
-## Categorical Variables and Interactions
+The model only explains about `r round(100 * r2)`% of the variation in final grades, so there is still a lot it doesn't explain. The students with a grade of 0 don't fit well, and the biggest residual is about `r round(min(resid(base_mod)))` points. Without them, the study time coefficient is `r round(coef(base_nozero)["studytime"], 2)`. The largest VIF is `r round(max_vif, 2)` and the largest Cook's distance is `r round(max_cook, 2)`, so multicollinearity and influential points don't look like a big problem.
 
-The baseline only uses numeric predictors, so here we add which school the student goes to GP is the baseline. Then we check whether the effect of study time is different at the two schools by adding an interaction between study time and school.
+For a made-up student who studies 5 to 10 hours a week, has 2 absences, no past failures, and parents at education level 3, the predicted grade is `r round(pred_new[1, "fit"], 2)` with a 95% prediction interval of `r round(pred_new[1, "lwr"], 2)` to `r round(pred_new[1, "upr"], 2)`. The interval is wide because it covers how much individual students differ, not just the average.
+
+## Going beyond the baseline
+
+### Does the study time pattern differ between the two schools?
 
 ```{r}
-add_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures + school,
-              data = student_dat)
+#| label: school
+add_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures + school, data = student_dat)
+inter_mod <- lm(G3 ~ studytime * school + absences + Medu + Fedu + failures, data = student_dat)
 
-inter_mod <- lm(G3 ~ studytime * school + absences + Medu + Fedu + failures,
-                data = student_dat)
-summary(inter_mod)
+f_test <- anova(add_mod, inter_mod)
+f_test
+
+f_stat <- f_test$F[2]
+f_p <- f_test$`Pr(>F)`[2]
+
+school_ci <- confint(add_mod)["schoolMS", ]
+gp_slope <- coef(inter_mod)["studytime"]
+ms_slope <- coef(inter_mod)["studytime"] + coef(inter_mod)["studytime:schoolMS"]
 ```
 
-
-We use a partial F-test to see if the interaction helps the model. The null hypothesis is that the study time by school interaction coefficient is 0, and the alternative is that it is not 0.
-
 ```{r}
-anova(add_mod, inter_mod)
-```
+#| label: fig-school
+#| fig-cap: "Fitted final grade by weekly study time group for each school, with 95% confidence bands. Other predictors are held at their average values. Points are individual students (jittered)."
+#| fig-alt: "Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower."
+#| fig-align: center
+grid <- expand.grid(studytime = 1:4, school = c("GP", "MS"))
+grid$absences <- mean(student_dat$absences)
+grid$Medu <- mean(student_dat$Medu)
+grid$Fedu <- mean(student_dat$Fedu)
+grid$failures <- mean(student_dat$failures)
 
+grid <- cbind(grid, predict(inter_mod, newdata = grid, interval = "confidence"))
 
-Here we plot the fitted lines for each school.
-
-```{r}
 ggplot(student_dat, aes(x = studytime, y = G3, color = school)) +
-  geom_jitter(alpha = 0.4, width = 0.15) +
-  geom_line(aes(y = predict(inter_mod)), linewidth = 1.2) +
-  labs(x = "Study time group", y = "Final grade", color = "School") +
+  geom_jitter(width = 0.15, alpha = 0.3) +
+  geom_ribbon(data = grid, aes(y = fit, ymin = lwr, ymax = upr, fill = school),
+              alpha = 0.2, color = NA) +
+  geom_line(data = grid, aes(y = fit), linewidth = 1.2) +
+  scale_x_continuous(breaks = 1:4, labels = c("< 2 h", "2-5 h", "5-10 h", "> 10 h")) +
+  labs(x = "Weekly study time", y = "Final grade (0-20)", color = "School", fill = "School") +
   theme_bw()
 ```
 
+The baseline only has numeric predictors, so we added school as a categorical predictor (GP is the baseline) and then a study time by school interaction, which lets each school have its own study time slope. We use a partial F-test to compare the models with and without the interaction. The null hypothesis is that the interaction coefficient is 0. Students at MS have grades about `r round(-coef(add_mod)["schoolMS"], 2)` points lower than GP students with the same study time and background (95% CI: `r round(-school_ci[2], 2)` to `r round(-school_ci[1], 2)`). The interaction isn't supported (F = `r round(f_stat, 2)`, p = `r round(f_p, 2)`), and the study time slope is `r round(gp_slope, 2)` at GP and `r round(ms_slope, 2)` at MS (@fig-school). So there is a gap between the schools, but study time goes with grades in a similar way at both.
 
-## Cross-Validation
-
-We use cross-validation to compare models using held-out RMSE, like we did in Homework 3. This shows which model predicts grades best for new students and if a simpler model works just as well. Here we compare the baseline model with the interaction model using 10 folds.
+### Which model predicts best for new students?
 
 ```{r}
+#| label: cv
+dat_x <- student_dat |> select(-G1, -G2, -G3)
+x <- model.matrix(~ ., data = dat_x)[, -1]
+y <- student_dat$G3
+
 set.seed(330)
 folds <- sample(rep(1:10, length.out = nrow(student_dat)))
 
-rmse_base <- numeric(10)
-rmse_inter <- numeric(10)
+rmse <- matrix(NA, nrow = 10, ncol = 6)
+colnames(rmse) <- c("mean_only", "base", "school", "inter", "full", "lasso")
 
 for (i in 1:10) {
   train <- student_dat[folds != i, ]
   test <- student_dat[folds == i, ]
 
-  base_fit <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = train)
-  rmse_base[i] <- sqrt(mean((test$G3 - predict(base_fit, test))^2))
+  rmse[i, "mean_only"] <- sqrt(mean((test$G3 - mean(train$G3))^2))
 
-  inter_fit <- lm(G3 ~ studytime * school + absences + Medu + Fedu + failures, data = train)
-  rmse_inter[i] <- sqrt(mean((test$G3 - predict(inter_fit, test))^2))
+  fit_base <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = train)
+  rmse[i, "base"] <- sqrt(mean((test$G3 - predict(fit_base, test))^2))
+
+  fit_school <- lm(G3 ~ studytime + absences + Medu + Fedu + failures + school, data = train)
+  rmse[i, "school"] <- sqrt(mean((test$G3 - predict(fit_school, test))^2))
+
+  fit_inter <- lm(G3 ~ studytime * school + absences + Medu + Fedu + failures, data = train)
+  rmse[i, "inter"] <- sqrt(mean((test$G3 - predict(fit_inter, test))^2))
+
+  fit_full <- lm(G3 ~ . - G1 - G2, data = train)
+  rmse[i, "full"] <- sqrt(mean((test$G3 - predict(fit_full, test))^2))
+
+  fit_lasso <- cv.glmnet(x[folds != i, ], y[folds != i], alpha = 1)
+  pred_lasso <- predict(fit_lasso, x[folds == i, ], s = "lambda.min")
+  rmse[i, "lasso"] <- sqrt(mean((y[folds == i] - pred_lasso)^2))
 }
 
+cv_means <- colMeans(rmse)
+beat_base <- colMeans(rmse < rmse[, "base"])
+
 cv_table <- tibble(
-  Model = c("Baseline", "Interaction model"),
-  `CV RMSE` = round(c(mean(rmse_base), mean(rmse_inter)), 2)
+  Model = c("Mean only", "Baseline (5 predictors)", "Baseline + school",
+            "Baseline + school x study time", "Full model (all predictors)", "LASSO"),
+  `CV RMSE` = round(cv_means, 2),
+  `Folds beating baseline` = paste0(round(100 * beat_base), "%")
 )
-knitr::kable(cv_table, caption = "10-fold cross-validated RMSE (grade points on the 0-20 scale).")
+cv_table$`Folds beating baseline`[2] <- "-"
 ```
 
+```{r}
+#| label: tbl-cv
+#| tbl-cap: "Held-out RMSE (final grade points) from 10-fold cross-validation. Lower is better. The last column is the share of folds where the model beat the baseline."
+kable(cv_table)
+```
 
-## Conclusions and Limitations
+To compare models, we used 10-fold cross-validation and held-out RMSE, like we did in Homework 3. For each fold we fit the model on the training students and measured the error on the held-out students (@tbl-cv). Guessing the average grade for everyone gives an RMSE of `r round(cv_means["mean_only"], 2)` points, and the baseline gives `r round(cv_means["base"], 2)`. Adding school gives `r round(cv_means["school"], 2)`, and the interaction model gives `r round(cv_means["inter"], 2)`. The full model gives `r round(cv_means["full"], 2)` and LASSO gives `r round(cv_means["lasso"], 2)`. The interaction adds almost nothing, which matches the F-test, and the bigger models only improve predictions by a small amount.
 
+## A new direction with AI
+
+The full model has 30 possible predictors, and we wanted to know which ones are reliably useful. With help from Claude (see the [AI-use record](ai-use.qmd)), we added a bootstrap check on LASSO, which goes beyond what we covered in class. We resampled the students with replacement 200 times, ran LASSO with cross-validation on each resample, and counted how often each predictor was kept. We call a predictor stable if it was kept in at least 70% of resamples, a simplified version of stability selection (Meinshausen & Bühlmann, 2010).
+
+```{r}
+#| label: boot
+set.seed(2026)
+n_boot <- 200
+kept <- matrix(0, nrow = n_boot, ncol = ncol(x))
+colnames(kept) <- colnames(x)
+
+for (b in 1:n_boot) {
+  rows <- sample(nrow(x), replace = TRUE)
+  fit <- cv.glmnet(x[rows, ], y[rows], alpha = 1)
+  coefs <- as.matrix(coef(fit, s = "lambda.1se"))[-1, ]
+  kept[b, ] <- coefs != 0
+}
+
+keep_pct <- colMeans(kept)
+stable <- names(keep_pct)[keep_pct >= 0.70]
+```
+
+```{r}
+#| label: fig-stability
+#| fig-cap: "Share of bootstrap resamples in which each predictor was kept by LASSO. The dashed line marks the 70% cutoff. The ten most often kept predictors are shown."
+#| fig-alt: "Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest."
+#| fig-align: center
+top10 <- tibble(predictor = names(keep_pct), pct = keep_pct) |>
+  arrange(desc(pct)) |>
+  slice(1:10) |>
+  mutate(group = ifelse(pct >= 0.7, "Stable", "Not stable"))
+
+ggplot(top10, aes(x = pct, y = reorder(predictor, pct), fill = group)) +
+  geom_col() +
+  geom_vline(xintercept = 0.7, linetype = "dashed") +
+  scale_fill_manual(values = c("Stable" = "steelblue", "Not stable" = "gray")) +
+  labs(x = "Share of resamples keeping the predictor", y = "Predictor", fill = "") +
+  theme_bw()
+```
+
+`r length(stable)` predictors were stable (@fig-stability): `r paste(stable, collapse = ", ")`. Study time was kept in `r round(100 * keep_pct["studytime"])`% of resamples and school in `r round(100 * keep_pct["schoolMS"])`%. Mother's and father's education were kept in `r round(100 * keep_pct["Medu"])`% and `r round(100 * keep_pct["Fedu"])`% of resamples, and absences in only `r round(100 * keep_pct["absences"])`%.
+
+## What this means
+
+Yes, students who study more tend to earn higher final grades, about `r round(base_coef["studytime"], 2)` points per study time group after accounting for past failures and parents' education, and this holds at both schools. The evidence is statistically strong but practically modest. Our baseline explains about `r round(100 * r2)`% of the variation in grades, and even the best model misses by about `r round(min(cv_means), 1)` points. Parents' education and absences show weaker links.
+
+There are some limitations. The students with a grade of 0 are unexplained and mostly at one school, and motivation isn't measured but could affect both studying and grades. Study time is also self-reported in four broad bands. A good next step would be to model the zero-grade students separately, ideally with actual study hours.
+
+## Data and code
+
+- **Data:** Cortez, P. (2008). *Student Performance* \[Dataset\]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5TG7T> (CC BY 4.0). The CSV is in the `data/` folder.
+- **Repository:** [GitHub Repo](https://github.com/sarahcerny/Stat330_Final_Project)
+- [AI-use record](ai-use.qmd)
 
 ## References
 
-Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. *Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)*, 5-12. Data from the UCI Machine Learning Repository: <https://archive.ics.uci.edu/dataset/320/student+performance>
+Cortez, P., & Silva, A. (2008). Using data mining to predict secondary school student performance. *Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008)*, 5-12.
+
+Meinshausen, N., & Bühlmann, P. (2010). Stability selection. *Journal of the Royal Statistical Society: Series B*, 72(4), 417-473.
