@@ -63,14 +63,12 @@ base_coef <- coef(base_mod)
 base_ci <- confint(base_mod)
 r2 <- summary(base_mod)$r.squared
 
-# same model without the students who have a grade of 0
 base_nozero <- lm(G3 ~ studytime + absences + Medu + Fedu + failures,
                   data = filter(student_dat, G3 > 0))
 
 max_vif <- max(vif(base_mod))
 max_cook <- max(cooks.distance(base_mod))
 
-# a made-up student
 new_student <- data.frame(studytime = 3, absences = 2, Medu = 3, Fedu = 3, failures = 0)
 pred_new <- predict(base_mod, newdata = new_student, interval = "prediction")
 ```
@@ -185,12 +183,14 @@ To compare models, we used 10-fold cross-validation and held-out RMSE, like we d
 
 ## A new direction with AI
 
-The full model has 30 possible predictors, and we wanted to know which ones are reliably useful. With help from Claude (see the [AI-use record](ai-use.qmd)), we added a bootstrap check on LASSO, which goes beyond what we covered in class. We resampled the students with replacement 200 times, ran LASSO with cross-validation on each resample, and counted how often each predictor was kept. We call a predictor stable if it was kept in at least 70% of resamples, a simplified version of stability selection (Meinshausen & Bühlmann, 2010).
+
+One LASSO fit depends on the sample and the random folds, so it can't tell us which of the 30 predictors to trust. With help from Claude (see the [AI-use record](ai-use.qmd)), we added a bootstrap stability check, which goes beyond what we covered in class. We resampled the `r nrow(student_dat)` students with replacement 500 times, re-ran the cross-validated LASSO each time, and recorded how often each predictor was kept. We call predictors kept in at least 70% of resamples stable, a simplified version of stability selection (Meinshausen & Bühlmann, 2010).
 
 ```{r}
 #| label: boot
 set.seed(2026)
-n_boot <- 200
+n_boot <- 500
+
 kept <- matrix(0, nrow = n_boot, ncol = ncol(x))
 colnames(kept) <- colnames(x)
 
@@ -202,28 +202,43 @@ for (b in 1:n_boot) {
 }
 
 keep_pct <- colMeans(kept)
+
+pretty_names <- c(schoolMS = "school (MS vs. GP)", studytime = "study time",
+                  failures = "past failures", higheryes = "wants higher education",
+                  Dalc = "weekday alcohol use", Walc = "weekend alcohol use",
+                  Medu = "mother's education", Fedu = "father's education",
+                  absences = "absences", schoolsupyes = "school support",
+                  famsupyes = "family support", health = "health", sexM = "sex (male)")
+
 stable <- names(keep_pct)[keep_pct >= 0.70]
+stable_labels <- coalesce(unname(pretty_names[stable]), stable)
 ```
 
 ```{r}
 #| label: fig-stability
-#| fig-cap: "Share of bootstrap resamples in which each predictor was kept by LASSO. The dashed line marks the 70% cutoff. The ten most often kept predictors are shown."
-#| fig-alt: "Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest."
-#| fig-align: center
+#| fig-cap: "Share of 500 bootstrap resamples in which each predictor was kept by cross-validated LASSO (lambda.1se). The dashed line marks the 70% stability threshold; the ten most frequently kept predictors are shown."
+#| fig-alt: "Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples. Bars at or above the dashed 70 percent line are blue and the rest are gray."
+#| fig-width: 7
+#| fig-height: 4
 top10 <- tibble(predictor = names(keep_pct), pct = keep_pct) |>
   arrange(desc(pct)) |>
   slice(1:10) |>
-  mutate(group = ifelse(pct >= 0.7, "Stable", "Not stable"))
+  mutate(
+    label = coalesce(unname(pretty_names[predictor]), predictor),
+    group = ifelse(pct >= 0.70, "Stable (>= 70%)", "Not stable")
+  )
 
-ggplot(top10, aes(x = pct, y = reorder(predictor, pct), fill = group)) +
+ggplot(top10, aes(x = pct, y = reorder(label, pct), fill = group)) +
   geom_col() +
-  geom_vline(xintercept = 0.7, linetype = "dashed") +
-  scale_fill_manual(values = c("Stable" = "steelblue", "Not stable" = "gray")) +
-  labs(x = "Share of resamples keeping the predictor", y = "Predictor", fill = "") +
-  theme_bw()
+  geom_vline(xintercept = 0.70, linetype = "dashed") +
+  scale_fill_manual(values = c("Stable (>= 70%)" = "#0072B2", "Not stable" = "#6c757d")) +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(x = "Share of bootstrap resamples keeping the predictor", y = NULL, fill = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "top")
 ```
 
-`r length(stable)` predictors were stable (@fig-stability): `r paste(stable, collapse = ", ")`. Study time was kept in `r round(100 * keep_pct["studytime"])`% of resamples and school in `r round(100 * keep_pct["schoolMS"])`%. Mother's and father's education were kept in `r round(100 * keep_pct["Medu"])`% and `r round(100 * keep_pct["Fedu"])`% of resamples, and absences in only `r round(100 * keep_pct["absences"])`%.
+`r length(stable)` predictors were stable (@fig-stability): `r paste(stable_labels, collapse = ", ")`. Study time was kept in `r round(100 * keep_pct["studytime"])`% of resamples and school in `r round(100 * keep_pct["schoolMS"])`%. Mother's and father's education were kept in `r round(100 * keep_pct["Medu"])`% and `r round(100 * keep_pct["Fedu"])`% of resamples, and absences in only `r round(100 * keep_pct["absences"])`%.
 
 ## What this means
 

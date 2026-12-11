@@ -496,55 +496,71 @@ Table&nbsp;1: Held-out RMSE (final grade points) from 10-fold cross-validation. 
 </section>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
-<p>The full model has 30 possible predictors, and we wanted to know which ones are reliably useful. With help from Claude (see the <a href="./ai-use.html">AI-use record</a>), we added a bootstrap check on LASSO, which goes beyond what we covered in class. We resampled the students with replacement 200 times, ran LASSO with cross-validation on each resample, and counted how often each predictor was kept. We call a predictor stable if it was kept in at least 70% of resamples, a simplified version of stability selection (Meinshausen &amp; Bühlmann, 2010).</p>
+<p>One LASSO fit depends on the sample and the random folds, so it can’t tell us which of the 30 predictors to trust. With help from Claude (see the <a href="./ai-use.html">AI-use record</a>), we added a bootstrap stability check, which goes beyond what we covered in class. We resampled the 649 students with replacement 500 times, re-ran the cross-validated LASSO each time, and recorded how often each predictor was kept. We call predictors kept in at least 70% of resamples stable, a simplified version of stability selection (Meinshausen &amp; Bühlmann, 2010).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>n_boot <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>kept <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="at">nrow =</span> n_boot, <span class="at">ncol =</span> <span class="fu">ncol</span>(x))</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(kept) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(x)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (b <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_boot) {</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(x), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(x[rows, ], y[rows], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  coefs <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">coef</span>(fit, <span class="at">s =</span> <span class="st">"lambda.1se"</span>))[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  kept[b, ] <span class="ot">&lt;-</span> coefs <span class="sc">!=</span> <span class="dv">0</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>keep_pct <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(kept)</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>stable <span class="ot">&lt;-</span> <span class="fu">names</span>(keep_pct)[keep_pct <span class="sc">&gt;=</span> <span class="fl">0.70</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>n_boot <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>kept <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, <span class="at">nrow =</span> n_boot, <span class="at">ncol =</span> <span class="fu">ncol</span>(x))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(kept) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(x)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (b <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n_boot) {</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(x), <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(x[rows, ], y[rows], <span class="at">alpha =</span> <span class="dv">1</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  coefs <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">coef</span>(fit, <span class="at">s =</span> <span class="st">"lambda.1se"</span>))[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  kept[b, ] <span class="ot">&lt;-</span> coefs <span class="sc">!=</span> <span class="dv">0</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>keep_pct <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(kept)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co"># nicer names for the plot and the text</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>pretty_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">schoolMS =</span> <span class="st">"school (MS vs. GP)"</span>, <span class="at">studytime =</span> <span class="st">"study time"</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>                  <span class="at">failures =</span> <span class="st">"past failures"</span>, <span class="at">higheryes =</span> <span class="st">"wants higher education"</span>,</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Dalc =</span> <span class="st">"weekday alcohol use"</span>, <span class="at">Walc =</span> <span class="st">"weekend alcohol use"</span>,</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Medu =</span> <span class="st">"mother's education"</span>, <span class="at">Fedu =</span> <span class="st">"father's education"</span>,</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>                  <span class="at">absences =</span> <span class="st">"absences"</span>, <span class="at">schoolsupyes =</span> <span class="st">"school support"</span>,</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>                  <span class="at">famsupyes =</span> <span class="st">"family support"</span>, <span class="at">health =</span> <span class="st">"health"</span>, <span class="at">sexM =</span> <span class="st">"sex (male)"</span>)</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>stable <span class="ot">&lt;-</span> <span class="fu">names</span>(keep_pct)[keep_pct <span class="sc">&gt;=</span> <span class="fl">0.70</span>]</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>stable_labels <span class="ot">&lt;-</span> <span class="fu">coalesce</span>(<span class="fu">unname</span>(pretty_names[stable]), stable)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell" data-layout-align="center">
+<div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>top10 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">predictor =</span> <span class="fu">names</span>(keep_pct), <span class="at">pct =</span> keep_pct) <span class="sc">|&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(pct)) <span class="sc">|&gt;</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">ifelse</span>(pct <span class="sc">&gt;=</span> <span class="fl">0.7</span>, <span class="st">"Stable"</span>, <span class="st">"Not stable"</span>))</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(top10, <span class="fu">aes</span>(<span class="at">x =</span> pct, <span class="at">y =</span> <span class="fu">reorder</span>(predictor, pct), <span class="at">fill =</span> group)) <span class="sc">+</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.7</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Stable"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Not stable"</span> <span class="ot">=</span> <span class="st">"gray"</span>)) <span class="sc">+</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Share of resamples keeping the predictor"</span>, <span class="at">y =</span> <span class="st">"Predictor"</span>, <span class="at">fill =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">coalesce</span>(<span class="fu">unname</span>(pretty_names[predictor]), predictor),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">group =</span> <span class="fu">ifelse</span>(pct <span class="sc">&gt;=</span> <span class="fl">0.70</span>, <span class="st">"Stable (&gt;= 70%)"</span>, <span class="st">"Not stable"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(top10, <span class="fu">aes</span>(<span class="at">x =</span> pct, <span class="at">y =</span> <span class="fu">reorder</span>(label, pct), <span class="at">fill =</span> group)) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.70</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Stable (&gt;= 70%)"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>, <span class="st">"Not stable"</span> <span class="ot">=</span> <span class="st">"#6c757d"</span>)) <span class="sc">+</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Share of bootstrap resamples keeping the predictor"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-stability" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest.">
+<div id="fig-stability" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples. Bars at or above the dashed 70 percent line are blue and the rest are gray.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-stability-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples, with a dashed line at 70 percent. Bars at or above the line are colored differently from the rest." width="672">
+<img src="index_files/figure-html/fig-stability-1.png" class="img-fluid figure-img" alt="Horizontal bar chart of how often each of the ten most frequently kept predictors was selected by LASSO across bootstrap resamples. Bars at or above the dashed 70 percent line are blue and the rest are gray." width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Share of bootstrap resamples in which each predictor was kept by LASSO. The dashed line marks the 70% cutoff. The ten most often kept predictors are shown.
+Figure&nbsp;3: Share of 500 bootstrap resamples in which each predictor was kept by cross-validated LASSO (lambda.1se). The dashed line marks the 70% stability threshold; the ten most frequently kept predictors are shown.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>5 predictors were stable (<a href="#fig-stability" class="quarto-xref">Figure&nbsp;3</a>): schoolMS, studytime, failures, higheryes, Dalc. Study time was kept in 98% of resamples and school in 100%. Mother’s and father’s education were kept in 68% and 52% of resamples, and absences in only 14%.</p>
+<p>5 predictors were stable (<a href="#fig-stability" class="quarto-xref">Figure&nbsp;3</a>): school (MS vs.&nbsp;GP), study time, past failures, wants higher education, weekday alcohol use. Study time was kept in 97% of resamples and school in 100%. Mother’s and father’s education were kept in 67% and 47% of resamples, and absences in only 17%.</p>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
