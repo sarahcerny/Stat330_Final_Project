@@ -14,7 +14,7 @@ execute:
   message: false
 ---
 
-::: {.callout-tip}
+::: callout-tip
 :::
 
 **Group members: Alyssa Bair, Danny Ornelas, Sarah Cerny**
@@ -23,20 +23,21 @@ execute:
 
 How are students' study habits, school attendance, and family educational support associated with their final grades in Portuguese secondary schools?
 
-Our intended audience would be teachers, school administrators, students, and parents of these students. 
+Our intended audience would be teachers, school administrators, students, and parents of these students.
 
 Understanding the factors associated with students' grades could help educators and school administrators determine the best ways to support their students. It could also help identify students who may need additional academic assistance and provide them with the resources necessary to succeed in school.
 
 ## Data
+
 https://archive.ics.uci.edu/dataset/320/student+performance
 
-This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We plan to use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires. 
+This is a dataset from UCI measuring student performance. The dataset contains information about students from two secondary schools in Portugal. We plan to use the Portuguese-language dataset, which contains 649 observations and 33 variables. The data were collected using school reports and student questionnaires.
 
-The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable will be each student's final grade, on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures. 
+The observational unit represents one individual student attending one of two secondary schools in Portugal. Our response variable will be each student's final grade, on a scale from 0 to 20. Some predictors include study time, absences, parental education levels, and previous class failures.
 
-This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. We can use regression analysis to examine the relationships between these predictors and final grades, and determine whih are most useful when predicting a student's grade. 
+This dataset can answer questions of how personal background, family life, and work dedicated are associated with a student's final grade. We can use regression analysis to examine the relationships between these predictors and final grades, and determine whih are most useful when predicting a student's grade.
 
-The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license. This means we can download, use, and share the data as long as we give proper credit to the source! 
+The dataset is publicly available through the UCI Machine Learning Repository under a Creative Commons Attribution 4.0 license. This means we can download, use, and share the data as long as we give proper credit to the source!
 
 ```{r}
 # Load packages and read the data with a relative path or reproducible step.
@@ -65,23 +66,23 @@ ggplot(student_dat, aes(x = factor(studytime), y = G3)) +
   ) +
   theme_bw()
 ```
-```
+
+```         
 ```
 
-**In two to four sentences, explain the most important pattern. Do not make a causal claim unless the study design supports one.**
-> students who study more tend to have higher final grades the median grade increases from the lowest study time group to the 5-10 hour group then levels off for students who study over 10 hours there are also a few students with grades close to 0 in the two lowest study time groups since this is observational data it shows an association between study time and grades but doesn't prove that studying more causes higher grades
+**In two to four sentences, explain the most important pattern. Do not make a causal claim unless the study design supports one.** \> students who study more tend to have higher final grades the median grade increases from the lowest study time group to the 5-10 hour group then levels off for students who study over 10 hours there are also a few students with grades close to 0 in the two lowest study time groups since this is observational data it shows an association between study time and grades but doesn't prove that studying more causes higher grades
 
 ## Baseline model
 
-**Name and justify one simple starting model.**
-> our baseline model is a multiple linear regression that predicts final grade G3 using study time and absences along with mother’s education and father’s education and past class failures we chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits attendance and family support we left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at
+**Name and justify one simple starting model.** \> our baseline model is a multiple linear regression that predicts final grade G3 using study time and absences along with mother’s education and father’s education and past class failures we chose this because final grade is a numeric outcome and these predictors fit what we want to look at with study habits attendance and family support we left out the first and second period grades G1 and G2 on purpose because they are so closely related to the final grade and could hide the effects we actually want to look at
 
 ```{r}
 # Fit the baseline and display only the output needed below.
 base_mod <- lm(G3 ~ studytime + absences + Medu + Fedu + failures, data = student_dat)
 summary(base_mod)
 ```
-```
+
+\`\`\`
 
 **Interpret one important coefficient, contrast, or prediction in context. Include direction, magnitude, units or scale, and uncertainty. Then identify one specific limitation, unexplained pattern, or opportunity for improvement.**
 
@@ -91,9 +92,9 @@ summary(base_mod)
 
 **Choose two different course-method families from the project instructions. For each, state what you might do and how it could help answer the question. These methods will form the core of the project and may change after feedback.**
 
-1. Variable selection using best subsets AIC/BIC or LASSO the dataset has 30+ possible predictors like alcohol use and family relationships instead of picking predictors ourselves we could let these methods choose which ones are most useful and see if study habits and family support still stand out absences and father's education weren't clearly related to grades in our baseline model so this could help us figure out what to keep
+1.  Variable selection using best subsets AIC/BIC or LASSO the dataset has 30+ possible predictors like alcohol use and family relationships instead of picking predictors ourselves we could let these methods choose which ones are most useful and see if study habits and family support still stand out absences and father's education weren't clearly related to grades in our baseline model so this could help us figure out what to keep
 
-2. Cross-validation to compare models we could compare the full model and a smaller model and a LASSO model using held-out RMSE like we did in Homework 3 this would show which model predicts grades best for new students and if a simpler model works just as well
+2.  Cross-validation to compare models we could compare the full model and a smaller model and a LASSO model using held-out RMSE like we did in Homework 3 this would show which model predicts grades best for new students and if a simpler model works just as well
 
 ## AI disclosure and sources
 
