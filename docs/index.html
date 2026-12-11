@@ -140,10 +140,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./ai-use.html"> 
 <span class="menu-text">AI Use</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./proposal.html"> 
-<span class="menu-text">Proposal</span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -253,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>zero_ms <span class="ot">&lt;-</span> <span class="fu">sum</span>(student_dat<span class="sc">$</span>G3 <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> student_dat<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-study" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others." data-fig-align="center">
+<div id="fig-study" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-study-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-study-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Boxplots of final grade for four weekly study time bands. The medians and means rise from the under 2 hours band to the 5 to 10 hours band and then level off. A few students with a grade of 0 appear well below the others." width="672">
@@ -371,7 +367,7 @@ Model 2: G3 ~ studytime * school + absences + Medu + Fedu + failures
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="fig-school" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower." data-fig-align="center">
+<div id="fig-school" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-school-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="index_files/figure-html/fig-school-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Two fitted lines of final grade against study time group, one for school GP and one for school MS, with shaded confidence bands and individual students as points. Both lines rise at similar slopes and the MS line sits lower." width="672">
