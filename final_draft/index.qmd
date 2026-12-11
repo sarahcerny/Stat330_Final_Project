@@ -5,6 +5,13 @@ author: "Alyssa Bair, Daniel Ornelas, Sarah Cerny"
 date: "12-10-2026"
 date-format: "MMMM-DDDD-YYYY"
 description: "How study time, absences, parents' education, and school are associated with final grades for 649 Portuguese secondary school students, using regression, interactions, LASSO, and a bootstrap stability check."
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+execute:
+  warning: false
+  message: false
 ---
 
 ```{r}
