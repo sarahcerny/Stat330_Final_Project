@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Alyssa Bair, Daniel Ornelas, Sarah Cerny">
 
-<title>AI Use Disclosure – STAT 330 Final Project</title>
+<title>AI Use – STAT 330 Final Project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -123,7 +124,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#ai-tools-prompts" id="toc-ai-tools-prompts" class="nav-link active" data-scroll-target="#ai-tools-prompts">AI Tools &amp; Prompts</a></li>
+  <li><a href="#tool-and-scope" id="toc-tool-and-scope" class="nav-link active" data-scroll-target="#tool-and-scope">Tool and scope</a></li>
+  <li><a href="#substantive-prompts" id="toc-substantive-prompts" class="nav-link" data-scroll-target="#substantive-prompts">Substantive prompts</a></li>
+  <li><a href="#group-decisions" id="toc-group-decisions" class="nav-link" data-scroll-target="#group-decisions">Group decisions</a></li>
+  <li><a href="#independent-verification-checks" id="toc-independent-verification-checks" class="nav-link" data-scroll-target="#independent-verification-checks">Independent verification checks</a></li>
+  <li><a href="#remaining-limitation" id="toc-remaining-limitation" class="nav-link" data-scroll-target="#remaining-limitation">Remaining limitation</a></li>
   </ul>
 </nav>
     </div>
@@ -132,13 +137,20 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">AI Use Disclosure</h1>
+<h1 class="title">AI Use</h1>
+<p class="subtitle lead">How we used Claude, what we decided, and how we checked it</p>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Alyssa Bair, Daniel Ornelas, Sarah Cerny </p>
+          </div>
+  </div>
     
   
     
@@ -149,9 +161,77 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="ai-tools-prompts" class="level2">
-<h2 class="anchored" data-anchor-id="ai-tools-prompts">AI Tools &amp; Prompts</h2>
-<p>Document how AI tools were used in this project.</p>
+<section id="tool-and-scope" class="level2">
+<h2 class="anchored" data-anchor-id="tool-and-scope">Tool and scope</h2>
+<p>We used Claude (Anthropic, Claude Sonnet 5.5, chat interface) on December 10, 2026. Claude wrote the R code and draft prose for the final case study, built the Quarto website files, and proposed and implemented the AI-supported extension: a bootstrap stability check of the LASSO variable selection (Figure 2 on the <a href="./index.html">case study</a> page). The course-based analysis (baseline regression, LASSO with cross-validation, and logistic regression) uses methods from Units 1 to 6 and our own project proposal.</p>
+</section>
+<section id="substantive-prompts" class="level2">
+<h2 class="anchored" data-anchor-id="substantive-prompts">Substantive prompts</h2>
+<p><strong>Prompt 1 (main request).</strong> We uploaded our proposal PDF, the proposal template, <code>student-por.csv</code>, and the completed in-class activities for Units 1 to 6, and asked: <em>“Using all the complete ICA documents, meet the requirements of the final project proposal using ‘student-por.csv’.”</em> We pasted the final-project submission requirements, including the 750 to 1,000 word limit on narrative prose, the limit of four primary figures or tables, two advanced course elements from different method families, an AI-supported extension that appears substantively on the case-study page, and this page’s required contents.</p>
+<p><strong>Prompt context supplied by our proposal.</strong> Our proposal fixed the research question (study habits, attendance, and family educational support versus final grade), the exclusion of the first- and second-period grades G1 and G2, the five-predictor baseline <code>G3 ~ studytime + absences + Medu + Fedu + failures</code>, and the two directions we wanted to pursue (variable selection with LASSO and cross-validation to compare models). Claude was asked to build from these rather than replace them.</p>
+</section>
+<section id="group-decisions" class="level2">
+<h2 class="anchored" data-anchor-id="group-decisions">Group decisions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Keep G1 and G2 out of every model</td>
+<td>Our proposal: they nearly duplicate G3 and would hide the behaviors and family factors we want to study</td>
+</tr>
+<tr class="even">
+<td>Keep the five-predictor baseline unchanged</td>
+<td>Our proposal; its output was reproduced exactly (same coefficients and confidence intervals)</td>
+</tr>
+<tr class="odd">
+<td>Treat study time as a 1 to 4 numeric band score</td>
+<td>Our proposal; simple to interpret, with the limitation stated on the case-study page</td>
+</tr>
+<tr class="even">
+<td>Use LASSO with repeated 10-fold cross-validation as the first advanced element</td>
+<td>Our proposal and Unit 3 (variable selection, cross-validation, shrinkage)</td>
+</tr>
+<tr class="odd">
+<td>Use logistic regression as the second advanced element, from a different method family</td>
+<td>Claude proposed it (Unit 6); it answers the audience’s need to identify students who may need support</td>
+</tr>
+<tr class="even">
+<td>Define “at risk” as G3 below 10</td>
+<td>Claude proposed the usual passing mark of 10 on the 0 to 20 scale</td>
+</tr>
+<tr class="odd">
+<td>Use a bootstrap stability check as the AI extension, with a 70% “stable” cutoff</td>
+<td>Claude proposed it because bootstrapping is not course content; the cutoff is a judgment call</td>
+</tr>
+<tr class="even">
+<td>Keep absences and mother’s education in the logistic model even though neither was stable</td>
+<td>They are central to our question about attendance and family educational support</td>
+</tr>
+<tr class="odd">
+<td>Report that absences matter for at-risk status but not for grade</td>
+<td>Required after the output contradicted an earlier draft sentence (see Check 3)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="independent-verification-checks" class="level2">
+<h2 class="anchored" data-anchor-id="independent-verification-checks">Independent verification checks</h2>
+<p><strong>Check 1: independent re-implementation of the models (Python).</strong> <code>scripts/verify_python.py</code> refits the baseline regression using the normal equations in NumPy, and the at-risk logistic model using unpenalized scikit-learn, then compares them with R’s <code>lm()</code> and <code>glm()</code>. The baseline coefficients and 95% confidence limits agree with R to within 1e-13, and the logistic odds ratios agree to within 2e-6.</p>
+<p><strong>Check 2: independent re-implementation of the bootstrap (Python).</strong> The same script repeats the 500-resample LASSO stability analysis with a different code path: scikit-learn’s <code>LassoCV</code>, standardized predictors, its own fold assignment, and a hand-coded one-standard-error rule instead of R’s <code>glmnet</code> and <code>cv.glmnet</code>. Across all predictors, selection frequencies differ from the R results by 0.016 on average and by at most 0.078 (health, 52% in Python versus 44% in R), which is consistent with Monte Carlo and fold-assignment noise. The set of predictors at or above the 70% cutoff is identical in both: school, study time, past failures, wanting higher education, and weekday alcohol use.</p>
+<p><strong>Check 3: audit of prose against output.</strong> Claude drafted the first version of the narrative before the results were final. We compared every number and claim in the text with the rendered output and found two errors: the draft said absences were unrelated to at-risk status, when the odds ratio is 1.06 (95% CI 1.00 to 1.11), and it said the gain from extra predictors was swamped by split-to-split noise, when the full model beat the baseline in 80% of folds. Both sentences were corrected, and the numbers in the final text are generated by inline R code so they cannot drift from the output.</p>
+</section>
+<section id="remaining-limitation" class="level2">
+<h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
+<p>The bootstrap resamples students with replacement and then runs <code>cv.glmnet</code> inside each resample. A duplicated student can land in both the training and validation folds of that inner cross-validation, which tends to favor less shrinkage and may make borderline predictors look slightly more stable than they are. Check 2 reproduces the same design in a different language, so it confirms the implementation but not this design choice. The 70% cutoff is also a convention, not a tested threshold, and predictors just below it, such as mother’s education at 67%, should be read as uncertain rather than excluded.</p>
 
 
 </section>
